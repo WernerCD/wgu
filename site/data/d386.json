@@ -1,0 +1,4079 @@
+{
+ "code": "D386",
+ "name": "Hardware and Operating Systems Essentials",
+ "about": "Practice questions written for study from the course competencies and public readings. None are WGU assessment items; the first option in each list is the key (options are shuffled on screen).",
+ "exam": {
+  "items": 60,
+  "minutes": 120
+ },
+ "topics": {
+  "HW": "Hardware",
+  "OS": "Operating Systems",
+  "VE": "Virtual Environments",
+  "NET": "Networking",
+  "NFR": "Non-functional Requirements",
+  "IDE": "IDEs and Text Editors",
+  "CUST": "Customization",
+  "CLOUD": "Cloud Computing"
+ },
+ "competencies": {
+  "Explains Design Decisions": [
+   "HW",
+   "OS",
+   "VE"
+  ],
+  "Develops Topologies": [
+   "NET",
+   "NFR",
+   "IDE"
+  ],
+  "Explains Configuration and Deployment": [
+   "CUST",
+   "CLOUD"
+  ]
+ },
+ "blueprint": {
+  "HW": 11,
+  "OS": 5,
+  "VE": 4,
+  "NET": 9,
+  "NFR": 6,
+  "IDE": 5,
+  "CUST": 14,
+  "CLOUD": 6
+ },
+ "questions": [
+  {
+   "t": "OS",
+   "q": "A process is waiting for a disk read to finish before it can continue. Which OS function records that the process is in a waiting state?",
+   "o": [
+    "Process control management",
+    "Scheduling and dispatch",
+    "Secondary storage management",
+    "Memory management"
+   ],
+   "w": "Process control tracks each process's state. Scheduling picks among the ready processes.",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "Which OS function decides which ready process gets the CPU next and hands control to it?",
+   "o": [
+    "Scheduling and dispatch",
+    "Process control management",
+    "Memory management",
+    "Secondary storage management"
+   ],
+   "w": "The scheduler picks the process; the dispatcher switches to it.",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "Which OS function tracks which parts of RAM are in use and allocates memory to processes?",
+   "o": [
+    "Memory management",
+    "Process control management",
+    "Scheduling and dispatch",
+    "Secondary storage management"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "Which OS function manages free space and allocation on hard drives and SSDs?",
+   "o": [
+    "Secondary storage management",
+    "Memory management",
+    "Process control management",
+    "Scheduling and dispatch"
+   ],
+   "w": "Secondary storage = drives.",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "Which is a Windows API call rather than a POSIX system call?",
+   "o": [
+    "CreateProcess()",
+    "fork()",
+    "read()",
+    "open()"
+   ],
+   "w": "Windows: CreateProcess, CreateFile, ReadFile, TerminateProcess. POSIX: fork, exec, open, read, write, close, exit.",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "Which POSIX system call creates a new process?",
+   "o": [
+    "fork()",
+    "CreateProcess()",
+    "CreateFile()",
+    "TerminateProcess()"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "Where does the operating system load its kernel and running programs so the CPU can execute them?",
+   "o": [
+    "RAM",
+    "SSD",
+    "ROM",
+    "GPU"
+   ],
+   "w": "Drives hold programs at rest; RAM holds running code.",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "What is an advantage of a command-line interface (CLI) over a GUI?",
+   "o": [
+    "Greater precision and efficiency for experienced users",
+    "Greater ease of use for beginners",
+    "No need to learn commands",
+    "Better support for touch screens"
+   ],
+   "w": "Mirror of the GUI question: GUI = ease of use, CLI = precision/efficiency.",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "Which is an example of a mobile operating system?",
+   "o": [
+    "Android",
+    "Red Hat Enterprise Linux",
+    "Windows Server",
+    "z/OS"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "Which type of operating system is designed to give the CPU to a task immediately when needed, as in medical or industrial control equipment?",
+   "o": [
+    "Real-time",
+    "Distributed",
+    "Mainframe",
+    "Single-user"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "What is the purpose of the file system interface in an operating system?",
+   "o": [
+    "To let users and programs create, open, read, write, and delete files",
+    "To encrypt all data on storage devices",
+    "To replace file permissions",
+    "To make storage read-only"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "Which statement about SSDs is true?",
+   "o": [
+    "They have no seek time or rotational latency.",
+    "They allow unlimited write operations.",
+    "They cost less per byte than HDDs.",
+    "They store data on magnetic platters."
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "Which RAID level mirrors data across two drives?",
+   "o": [
+    "RAID 1",
+    "RAID 0",
+    "RAID 5",
+    "RAID 6"
+   ],
+   "w": "0 = stripe, 1 = mirror, 5 = parity (3+ drives), 10 = mirror + stripe (4+ drives).",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "Which RAID level requires at least four drives and combines mirroring with striping?",
+   "o": [
+    "RAID 10",
+    "RAID 1",
+    "RAID 5",
+    "RAID 0"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "VE",
+   "q": "Which cloud characteristic lets a provider meter usage so customers pay only for what they use?",
+   "o": [
+    "Measured service",
+    "On-demand self-service",
+    "Rapid elasticity",
+    "Resource pooling"
+   ],
+   "w": "Metered = billing.",
+   "s": "extra"
+  },
+  {
+   "t": "VE",
+   "q": "Which cloud characteristic lets a customer provision resources themselves without contacting the provider?",
+   "o": [
+    "On-demand self-service",
+    "Measured service",
+    "Broad network access",
+    "Resource pooling"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "VE",
+   "q": "Which virtual machine use runs an application without installing it on the local machine?",
+   "o": [
+    "Application virtualization",
+    "Virtual sandbox",
+    "Cross-platform virtualization",
+    "Test development"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NFR",
+   "q": "Which security device actively blocks malicious traffic it detects?",
+   "o": [
+    "Intrusion prevention system (IPS)",
+    "Intrusion detection system (IDS)",
+    "Remote access service (RAS)",
+    "Load balancer"
+   ],
+   "w": "IPS = active (blocks). IDS = passive (alerts).",
+   "s": "extra"
+  },
+  {
+   "t": "NFR",
+   "q": "Which device monitors traffic and alerts administrators without blocking it?",
+   "o": [
+    "Intrusion detection system (IDS)",
+    "Intrusion prevention system (IPS)",
+    "Unified threat management (UTM)",
+    "Firewall"
+   ],
+   "w": "Passive.",
+   "s": "extra"
+  },
+  {
+   "t": "NFR",
+   "q": "Which appliance combines a firewall, antivirus, content filtering, and intrusion prevention in one device?",
+   "o": [
+    "Unified threat management (UTM)",
+    "Intrusion detection system (IDS)",
+    "Load balancer",
+    "Remote access service (RAS)"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NFR",
+   "q": "Which NFR describes a system's ability to handle more users or data by adding resources?",
+   "o": [
+    "Scalability",
+    "Availability",
+    "Portability",
+    "Usability"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NFR",
+   "q": "Which NFR covers adapting an application for different languages, currencies, and date formats?",
+   "o": [
+    "Localization",
+    "Portability",
+    "Compatibility",
+    "Usability"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "IDE",
+   "q": "Which IDE is designed for teaching Java to beginners?",
+   "o": [
+    "BlueJ",
+    "Eclipse",
+    "Visual Studio",
+    "Dreamweaver"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "IDE",
+   "q": "Which tool is primarily a web design application for building websites?",
+   "o": [
+    "Dreamweaver",
+    "BlueJ",
+    "PyCharm",
+    "Eclipse"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "IDE",
+   "q": "Which language is procedural rather than object-oriented?",
+   "o": [
+    "C",
+    "C++",
+    "Java",
+    "C#"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which topology fails entirely if the single backbone cable is cut?",
+   "o": [
+    "Bus",
+    "Star",
+    "Mesh",
+    "Hybrid"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which twisted pair category supports 1 Gbps?",
+   "o": [
+    "Category 5e",
+    "Category 3",
+    "Category 4",
+    "Category 5"
+   ],
+   "w": "Cat3 10 Mbps, Cat4 16 Mbps, Cat5 100 Mbps, Cat5e 1 Gbps, Cat6/6a 10 Gbps.",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which twisted pair category supports up to 16 Mbps, originally for Token Ring?",
+   "o": [
+    "Category 4",
+    "Category 2",
+    "Category 3",
+    "Category 5"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which twisted pair category supports up to 4 Mbps?",
+   "o": [
+    "Category 2",
+    "Category 1",
+    "Category 3",
+    "Category 4"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which malware disguises itself as legitimate software to trick users into installing it?",
+   "o": [
+    "Trojan horse",
+    "Worm",
+    "Polymorphic virus",
+    "Armored virus"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "A workstation has 64GB RAM. The OS needs 4GB, and each VM needs 12GB. What is the maximum number of VMs?",
+   "o": [
+    "5",
+    "4",
+    "6",
+    "7"
+   ],
+   "w": "(64-4)/12 = 5.",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "A server has 16GB RAM. The OS needs 3GB, and each container needs 3GB. What is the maximum number of containers?",
+   "o": [
+    "4",
+    "5",
+    "3",
+    "6"
+   ],
+   "w": "(16-3)/3 = 4.33, round down to 4.",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "A team adopts a tech stack because it already includes tested libraries and frameworks they can reuse. Which benefit is this?",
+   "o": [
+    "Efficiency",
+    "Flexibility",
+    "Scalability",
+    "Reliability"
+   ],
+   "w": "Reuse = efficiency. Evolving requirements = flexibility. Growth = scalability.",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "A startup expects its user base to grow from hundreds to millions. Which tech stack benefit matters most?",
+   "o": [
+    "Scalability",
+    "Flexibility",
+    "Efficiency",
+    "Support"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "Which stack consists of Linux, Apache, MySQL, and PHP?",
+   "o": [
+    "LAMP",
+    "MEAN",
+    "MERN",
+    "Full stack"
+   ],
+   "w": "MEAN = MongoDB, Express, Angular, Node.",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "Which part of the operating system stays loaded in memory and directly manages the CPU, memory, and devices?",
+   "o": [
+    "Kernel",
+    "Shell",
+    "Bootloader",
+    "Device driver"
+   ],
+   "w": "Kernel = core. Shell = user interface/command interpreter.",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "Which part of an operating system interprets the commands a user types or clicks?",
+   "o": [
+    "Shell",
+    "Kernel",
+    "Scheduler",
+    "Page table"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "Where is the bootstrap program that starts loading the operating system stored?",
+   "o": [
+    "Firmware/ROM (BIOS/UEFI)",
+    "RAM",
+    "The page file",
+    "The CPU cache"
+   ],
+   "w": "It must survive power-off, so it lives in nonvolatile firmware.",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "Linux and Windows are both described in the course as which type of OS structure?",
+   "o": [
+    "Hybrid (monolithic and layered features)",
+    "Pure microkernel",
+    "Pure monolithic",
+    "Batch"
+   ],
+   "w": "Lesson 2.1.2.",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "Which operating system is open source?",
+   "o": [
+    "Linux",
+    "Windows",
+    "macOS",
+    "iOS"
+   ],
+   "w": "Windows and macOS are closed/proprietary (Lesson 2.1.2).",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "Which category of operating system is designed to control a single piece of equipment or machinery?",
+   "o": [
+    "Embedded control system",
+    "Distributed system",
+    "Mainframe system",
+    "Network server system"
+   ],
+   "w": "Lesson 2.1.1 OS categories.",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "Which category of operating system allocates processing power, programs, files, and databases to network users?",
+   "o": [
+    "Distributed system",
+    "Embedded control system",
+    "Real-time system",
+    "Single-user system"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "Which category of operating system manages large-scale enterprise platforms that need huge amounts of storage, memory, and computing?",
+   "o": [
+    "Mainframe system",
+    "Mobile OS",
+    "Embedded control system",
+    "Single-user system"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "Why do mobile operating systems provide only scaled-down multitasking?",
+   "o": [
+    "Power and memory limitations",
+    "They cannot run more than one app",
+    "They lack a kernel",
+    "They have no file system"
+   ],
+   "w": "Lesson 2.1.1.",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "Which type of multitasking lets the OS interrupt a running process to give the CPU to another?",
+   "o": [
+    "Preemptive multitasking",
+    "Cooperative multitasking",
+    "Batch processing",
+    "Single tasking"
+   ],
+   "w": "Cooperative = processes give up the CPU voluntarily.",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "What happens when a program needs a page of memory that is not currently in RAM?",
+   "o": [
+    "A page fault occurs and the OS loads the page from disk",
+    "The CPU shuts down",
+    "The program is deleted",
+    "The page is loaded from ROM"
+   ],
+   "w": "Virtual memory / paging.",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "Which software lets the operating system communicate with a specific hardware device?",
+   "o": [
+    "Device driver",
+    "Shell",
+    "Hypervisor",
+    "Compiler"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "What is the maximum amount of RAM a 32-bit operating system can address?",
+   "o": [
+    "4 GB",
+    "2 GB",
+    "16 GB",
+    "128 GB"
+   ],
+   "w": "2^32 bytes = 4 GB.",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "Which is a hardware requirement for installing Windows 11?",
+   "o": [
+    "TPM 2.0",
+    "A 32-bit processor",
+    "2 GB of RAM",
+    "An optical drive"
+   ],
+   "w": "Also UEFI Secure Boot capable, 64-bit CPU, 4 GB RAM, 64 GB storage.",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "Which file system is the default for Windows and supports permissions, encryption, and journaling?",
+   "o": [
+    "NTFS",
+    "FAT32",
+    "exFAT",
+    "ext4"
+   ],
+   "w": "FAT32 caps files at 4 GB; ext4 = Linux; APFS = macOS.",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "What is a key disadvantage of developing software on a single proprietary OS?",
+   "o": [
+    "The app may not run on other platforms without porting",
+    "It has no system calls",
+    "It cannot use RAM",
+    "It cannot be compiled"
+   ],
+   "w": "Different OSs = different system calls/APIs.",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "A 64-bit application will not install on a user's computer. What is the most likely cause?",
+   "o": [
+    "The OS is 32-bit",
+    "The drive is an SSD",
+    "The computer has too much RAM",
+    "The monitor resolution is too low"
+   ],
+   "w": "A 64-bit OS can run 32-bit apps, but not the reverse.",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "Which OS function provides a hierarchy of directories so users can organize data?",
+   "o": [
+    "File management",
+    "Process scheduling",
+    "Interrupt handling",
+    "Memory paging"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which are the four main functions of a computer described by the course?",
+   "o": [
+    "Input, processing, output, and storage",
+    "Input, compile, output, and print",
+    "Fetch, decode, execute, and store",
+    "Boot, load, run, and shut down"
+   ],
+   "w": "IPO model + storage (Lesson 2.2.1).",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which CPU register holds the address of the memory location being read or written?",
+   "o": [
+    "Memory address register (MAR)",
+    "Memory data register (MDR)",
+    "Instruction register (IR)",
+    "Accumulator"
+   ],
+   "w": "MDR holds the data; IR holds the current instruction; PC holds the next instruction's address.",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which CPU register holds the instruction currently being executed?",
+   "o": [
+    "Instruction register (IR)",
+    "Memory address register (MAR)",
+    "Program counter (PC)",
+    "Memory data register (MDR)"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which register holds the address of the next instruction to fetch?",
+   "o": [
+    "Program counter (PC)",
+    "Instruction register (IR)",
+    "Memory data register (MDR)",
+    "Stack register"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "What determines the maximum memory capacity a CPU can address?",
+   "o": [
+    "The number of bits in the memory address register",
+    "The CPU's clock speed",
+    "The number of cores",
+    "The size of the L1 cache"
+   ],
+   "w": "Lesson 2.2.2: MAR bits (and address field) set capacity.",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "What is the correct order of the instruction cycle?",
+   "o": [
+    "Fetch, decode, execute",
+    "Decode, fetch, execute",
+    "Execute, fetch, decode",
+    "Fetch, execute, decode"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Cache memory improves performance because programs tend to reuse nearby and recently used data. What is this principle called?",
+   "o": [
+    "Locality of reference",
+    "Pipelining",
+    "Paging",
+    "Parity"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which CPU technique overlaps the fetch, decode, and execute stages of several instructions?",
+   "o": [
+    "Pipelining",
+    "Hyper-threading",
+    "Paging",
+    "Overclocking"
+   ],
+   "w": "Superscalar = multiple execution units working in parallel.",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which processor design uses a small set of simple instructions that each complete in about one clock cycle?",
+   "o": [
+    "RISC",
+    "CISC",
+    "x86",
+    "Itanium"
+   ],
+   "w": "RISC = reduced instruction set (ARM). CISC = complex instructions (x86).",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which memory feature can detect and correct single-bit errors, making it common in servers?",
+   "o": [
+    "ECC",
+    "Parity",
+    "Dual channel",
+    "XMP"
+   ],
+   "w": "Parity only detects errors.",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "What is required to run memory in dual-channel mode?",
+   "o": [
+    "Matched pairs of modules installed in the correct slots",
+    "A single large module",
+    "ECC memory",
+    "An SSD"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Why is it called DDR (double data rate) memory?",
+   "o": [
+    "It transfers data on both the rising and falling edges of the clock",
+    "It has two times more pins",
+    "It uses two CPUs",
+    "It stores two copies of data"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which storage is classified as primary storage in the memory hierarchy?",
+   "o": [
+    "SRAM and DRAM",
+    "Solid-state drives",
+    "Magnetic hard drives",
+    "Magnetic tape"
+   ],
+   "w": "Primary = directly available to the CPU. Drives and tape are secondary (Lesson 2.2.3).",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which storage format is still commonly used by businesses for backups and long-term archiving?",
+   "o": [
+    "Magnetic tape (LTO)",
+    "DVD-RAM",
+    "Floppy disk",
+    "Zip disk"
+   ],
+   "w": "LTO tape: nonvolatile, about 30 TB compressed (Lesson 2.2.3).",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which interface lets M.2 NVMe SSDs reach much higher speeds than SATA SSDs?",
+   "o": [
+    "PCIe",
+    "SATA III",
+    "USB 2.0",
+    "IDE/PATA"
+   ],
+   "w": "SATA III tops out around 600 MB/s.",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which drive combines a small amount of flash memory with a magnetic hard drive?",
+   "o": [
+    "Solid-state hybrid drive (SSHD)",
+    "NVMe SSD",
+    "Optical drive",
+    "Tape drive"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which spindle speed gives the fastest access among these magnetic hard drives?",
+   "o": [
+    "15,000 RPM",
+    "5,400 RPM",
+    "7,200 RPM",
+    "10,000 RPM"
+   ],
+   "w": "Higher RPM = less rotational latency, more power and heat.",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which optical media holds the most data on a single layer?",
+   "o": [
+    "Blu-ray (25 GB)",
+    "DVD (4.7 GB)",
+    "CD (700 MB)",
+    "Dual-layer DVD (8.5 GB)"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which RAID level can survive the failure of two drives at once?",
+   "o": [
+    "RAID 6",
+    "RAID 5",
+    "RAID 1",
+    "RAID 0"
+   ],
+   "w": "RAID 6 = double parity, 4+ drives.",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Three 2 TB drives are configured in RAID 5. What is the usable capacity?",
+   "o": [
+    "4 TB",
+    "6 TB",
+    "2 TB",
+    "3 TB"
+   ],
+   "w": "(n-1) × size; one drive's worth goes to parity.",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Two 2 TB drives are configured in RAID 1. What is the usable capacity?",
+   "o": [
+    "2 TB",
+    "4 TB",
+    "1 TB",
+    "3 TB"
+   ],
+   "w": "Mirroring uses half the raw space.",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Two 1 TB drives are configured in RAID 0. What is the usable capacity?",
+   "o": [
+    "2 TB",
+    "1 TB",
+    "500 GB",
+    "4 TB"
+   ],
+   "w": "Striping uses all the space, with no redundancy.",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Why is RAID not a substitute for backups?",
+   "o": [
+    "It does not protect against deletion, corruption, or ransomware",
+    "It is slower than a single drive",
+    "It cannot use SSDs",
+    "It only works with two drives"
+   ],
+   "w": "RAID gives uptime after a drive failure. Backups give recovery.",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "A RAID 5 array reports a degraded status. What does this mean?",
+   "o": [
+    "One drive has failed but data is still accessible",
+    "All data has been lost",
+    "The array is rebuilding faster than normal",
+    "The array has been converted to RAID 0"
+   ],
+   "w": "Replace the failed drive and rebuild before another one fails.",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "What is a hot spare in a RAID array?",
+   "o": [
+    "An idle drive that automatically replaces a failed drive",
+    "A drive that runs hotter than others",
+    "A backup tape",
+    "A cache module"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which technology reports a drive's health and can predict failure?",
+   "o": [
+    "S.M.A.R.T.",
+    "TRIM",
+    "ECC",
+    "DMA"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which SSD command tells the drive which blocks are no longer in use so it can manage space efficiently?",
+   "o": [
+    "TRIM",
+    "Wear leveling",
+    "Defragmentation",
+    "S.M.A.R.T."
+   ],
+   "w": "Don't defragment SSDs.",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which I/O method lets a device transfer data to memory without the CPU handling every word?",
+   "o": [
+    "Direct memory access (DMA)",
+    "Programmed I/O",
+    "Polling",
+    "Parity"
+   ],
+   "w": "Programmed I/O needs a full fetch-execute cycle per word.",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "What is a signal from a device telling the CPU that it needs attention?",
+   "o": [
+    "Interrupt",
+    "Page fault",
+    "Cache miss",
+    "Bus clock"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "A CPU slows itself down when it gets too hot. What is this called?",
+   "o": [
+    "Thermal throttling",
+    "Overclocking",
+    "Hyper-threading",
+    "Pipelining"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which device is both an input and an output device?",
+   "o": [
+    "Touch screen",
+    "Keyboard",
+    "Printer",
+    "Speaker"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "What is the main difference between RAM and ROM?",
+   "o": [
+    "RAM is volatile and writable; ROM is nonvolatile and normally read-only",
+    "RAM is slower than ROM",
+    "ROM is used as working memory",
+    "RAM stores the BIOS permanently"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "A user hears grinding noises and sees read/write errors on a hard drive. What should be done first?",
+   "o": [
+    "Back up the data immediately",
+    "Defragment the drive",
+    "Reinstall the operating system",
+    "Increase the page file"
+   ],
+   "w": "Mechanical failure is imminent.",
+   "s": "reading"
+  },
+  {
+   "t": "HW",
+   "q": "Which component's speed is measured in GHz and is a key factor in processing speed along with cores and cache?",
+   "o": [
+    "CPU",
+    "Hard drive",
+    "Power supply",
+    "Network card"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "VE",
+   "q": "Which hypervisor type runs directly on hardware, such as VMware ESXi or Microsoft Hyper-V?",
+   "o": [
+    "Type 1 (bare metal)",
+    "Type 2 (hosted)",
+    "Emulator",
+    "Container engine"
+   ],
+   "w": "Type 2 examples: VirtualBox, VMware Workstation, Parallels.",
+   "s": "reading"
+  },
+  {
+   "t": "VE",
+   "q": "Which is an example of a type 2 hypervisor?",
+   "o": [
+    "Oracle VirtualBox",
+    "VMware ESXi",
+    "Microsoft Hyper-V Server",
+    "Xen bare metal"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "VE",
+   "q": "In which virtualization approach is the guest OS modified to cooperate with the hypervisor for better performance?",
+   "o": [
+    "Paravirtualization",
+    "Emulation",
+    "Containerization",
+    "Application virtualization"
+   ],
+   "w": "Silberschatz 18.5.",
+   "s": "reading"
+  },
+  {
+   "t": "VE",
+   "q": "Which virtualization approach translates instructions from one CPU architecture to another, at a large performance cost?",
+   "o": [
+    "Emulation",
+    "Paravirtualization",
+    "Type 1 hypervisor",
+    "Containers"
+   ],
+   "w": "Used when the guest was built for different hardware.",
+   "s": "reading"
+  },
+  {
+   "t": "VE",
+   "q": "The Java Virtual Machine is an example of which kind of virtualization?",
+   "o": [
+    "Programming-environment virtualization",
+    "Hardware emulation",
+    "Type 0 hypervisor",
+    "Desktop virtualization"
+   ],
+   "w": "Silberschatz 18.5. .NET CLR is another example.",
+   "s": "reading"
+  },
+  {
+   "t": "VE",
+   "q": "Which hardware feature must usually be enabled in BIOS/UEFI to run a hypervisor?",
+   "o": [
+    "CPU virtualization support (Intel VT-x / AMD-V)",
+    "Secure Boot",
+    "Hyper-threading",
+    "XMP memory profile"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "VE",
+   "q": "A host with 16 GB RAM will run two VMs that each need 6 GB, and the host OS needs 4 GB. Is there enough RAM?",
+   "o": [
+    "Yes, exactly 16 GB is needed",
+    "No, 20 GB is needed",
+    "No, 24 GB is needed",
+    "Yes, only 12 GB is needed"
+   ],
+   "w": "6+6+4 = 16. Resource requirements = host plus every guest.",
+   "s": "reading"
+  },
+  {
+   "t": "VE",
+   "q": "Which VM network mode makes the VM appear as its own device on the physical network with its own IP?",
+   "o": [
+    "Bridged",
+    "NAT",
+    "Internal",
+    "Host-only"
+   ],
+   "w": "NAT shares the host's IP. Internal/host-only stay off the LAN.",
+   "s": "reading"
+  },
+  {
+   "t": "VE",
+   "q": "Which VM network setting isolates VMs so they can talk only to each other?",
+   "o": [
+    "Internal network",
+    "Bridged",
+    "NAT",
+    "Public"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "VE",
+   "q": "Which VM feature saves the machine's state so it can be rolled back later?",
+   "o": [
+    "Snapshot",
+    "Live migration",
+    "Overcommit",
+    "Sandbox"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "VE",
+   "q": "What is a security risk unique to virtualization, where malware breaks out of a guest to reach the host?",
+   "o": [
+    "VM escape",
+    "VM sprawl",
+    "Snapshot",
+    "Bridging"
+   ],
+   "w": "VM sprawl = uncontrolled growth of unmanaged VMs.",
+   "s": "reading"
+  },
+  {
+   "t": "VE",
+   "q": "Why does the course say virtual environments where users access remotely improve security?",
+   "o": [
+    "No data is stored on users' local drives",
+    "They do not need passwords",
+    "They cannot be infected",
+    "They use no network"
+   ],
+   "w": "Lesson 2.3.1.",
+   "s": "reading"
+  },
+  {
+   "t": "VE",
+   "q": "Which describes a virtual machine?",
+   "o": [
+    "A software-created computer with its own OS and applications",
+    "A physical server in a data center",
+    "A container that shares the host kernel",
+    "A type of RAM"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Per IBM, what do containers virtualize instead of the hardware?",
+   "o": [
+    "The operating system",
+    "The BIOS",
+    "The network card",
+    "The hypervisor"
+   ],
+   "w": "VMs virtualize hardware; containers virtualize the OS.",
+   "s": "reading"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Why are containers smaller and faster than virtual machines?",
+   "o": [
+    "They don't include a guest OS in each instance",
+    "They run only on bare metal",
+    "They require more RAM",
+    "They use emulation"
+   ],
+   "w": "IBM reading.",
+   "s": "reading"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Which open-source platform launched the modern container era in 2013?",
+   "o": [
+    "Docker",
+    "Kubernetes",
+    "VMware",
+    "Hyper-V"
+   ],
+   "w": "Kubernetes manages (orchestrates) many containers.",
+   "s": "reading"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Which tool is used to manage and orchestrate large numbers of containers?",
+   "o": [
+    "Kubernetes",
+    "VirtualBox",
+    "Hyper-V",
+    "Notepad++"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Which architecture lets individual application components be deployed and scaled separately, a key benefit of containers?",
+   "o": [
+    "Microservices",
+    "Monolithic",
+    "Mainframe",
+    "Peer-to-peer"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CLOUD",
+   "q": "What does a container package include?",
+   "o": [
+    "The application code, its libraries, and dependencies",
+    "A full guest operating system and virtual hardware",
+    "Only the hypervisor",
+    "Only the data"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Which cloud deployment model is shared by organizations with common needs, such as several hospitals?",
+   "o": [
+    "Community",
+    "Public",
+    "Private",
+    "Hybrid"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Which cloud service model gives developers a ready platform (runtime, OS, tools) without managing servers?",
+   "o": [
+    "PaaS",
+    "IaaS",
+    "SaaS",
+    "DaaS"
+   ],
+   "w": "Examples: Azure App Service, Google App Engine.",
+   "s": "reading"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Which is an example of IaaS?",
+   "o": [
+    "Renting virtual machines on AWS EC2",
+    "Using Gmail",
+    "Using Microsoft 365 Word online",
+    "Using Salesforce"
+   ],
+   "w": "IaaS = raw VMs, storage, networks.",
+   "s": "reading"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Which cloud characteristic means many customers share the same pooled physical resources?",
+   "o": [
+    "Multitenancy / resource pooling",
+    "Measured service",
+    "Rapid elasticity",
+    "On-demand self-service"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Which term describes hosting user desktops centrally and streaming them to devices?",
+   "o": [
+    "Virtual desktop infrastructure (VDI)",
+    "Application virtualization",
+    "Containerization",
+    "Load balancing"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Which cloud benefit lets a company avoid buying hardware up front and pay as it goes?",
+   "o": [
+    "Lower capital expense through metered billing",
+    "Guaranteed zero downtime",
+    "No need for internet access",
+    "Physical control of servers"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CLOUD",
+   "q": "What does high availability in the cloud mean?",
+   "o": [
+    "Redundant resources keep services running when a component fails",
+    "Unlimited storage for free",
+    "Data is never encrypted",
+    "Only one server is used"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Which service keeps a user's files synchronized across devices through the cloud?",
+   "o": [
+    "File synchronization (OneDrive, Google Drive)",
+    "VDI",
+    "Hypervisor",
+    "RAID"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "How many layers does the TCP/IP model have?",
+   "o": [
+    "Four: application, transport, internet, link",
+    "Seven",
+    "Three",
+    "Five: physical through application"
+   ],
+   "w": "OSI has seven layers.",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which transport protocol is connectionless and preferred for streaming and DNS lookups?",
+   "o": [
+    "UDP",
+    "TCP",
+    "IP",
+    "ARP"
+   ],
+   "w": "TCP = connection-oriented and reliable (handshake, acknowledgments).",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which protocol is connection-oriented and guarantees delivery with acknowledgments?",
+   "o": [
+    "TCP",
+    "UDP",
+    "ICMP",
+    "IP"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which protocol translates domain names into IP addresses?",
+   "o": [
+    "DNS",
+    "DHCP",
+    "ARP",
+    "SMTP"
+   ],
+   "w": "Port 53.",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which protocol automatically assigns IP addresses to clients?",
+   "o": [
+    "DHCP",
+    "DNS",
+    "FTP",
+    "SNMP"
+   ],
+   "w": "Ports 67/68.",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which port does HTTPS use?",
+   "o": [
+    "443",
+    "80",
+    "8080",
+    "21"
+   ],
+   "w": "80 = HTTP.",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which protocol and port are used to send email between servers?",
+   "o": [
+    "SMTP, port 25",
+    "POP3, port 110",
+    "IMAP, port 143",
+    "FTP, port 21"
+   ],
+   "w": "POP3/IMAP retrieve mail.",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which port does Remote Desktop Protocol (RDP) use?",
+   "o": [
+    "3389",
+    "22",
+    "23",
+    "445"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which protocol is used to monitor and manage network devices?",
+   "o": [
+    "SNMP",
+    "SMTP",
+    "SSH",
+    "DHCP"
+   ],
+   "w": "Use SNMPv3 (encrypted).",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which utility uses ICMP to test whether a host is reachable?",
+   "o": [
+    "ping",
+    "ipconfig",
+    "nslookup",
+    "netstat"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "How many bits long is an IPv6 address?",
+   "o": [
+    "128",
+    "32",
+    "48",
+    "64"
+   ],
+   "w": "IPv4 = 32 bits; MAC = 48 bits.",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which is a private IPv4 address?",
+   "o": [
+    "192.168.1.10",
+    "8.8.8.8",
+    "172.32.0.1",
+    "11.0.0.1"
+   ],
+   "w": "Private: 10.x, 172.16-31.x, 192.168.x.",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which address is the IPv4 loopback address?",
+   "o": [
+    "127.0.0.1",
+    "169.254.0.1",
+    "0.0.0.0",
+    "255.255.255.255"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "What identifies a network interface card at the data link layer?",
+   "o": [
+    "MAC address",
+    "IP address",
+    "Port number",
+    "Hostname"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which device simply regenerates and amplifies a signal to extend cable distance?",
+   "o": [
+    "Repeater",
+    "Router",
+    "Switch",
+    "Firewall"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which device connects wireless clients to a wired network?",
+   "o": [
+    "Access point",
+    "Repeater",
+    "Modem",
+    "Patch panel"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which device manages many access points from a central, often cloud-hosted, interface?",
+   "o": [
+    "Cloud-based network controller",
+    "Hub",
+    "Repeater",
+    "Modem"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which 2.4 GHz Wi-Fi channels do not overlap?",
+   "o": [
+    "1, 6, and 11",
+    "1, 2, and 3",
+    "5, 10, and 15",
+    "2, 7, and 12"
+   ],
+   "w": "5 GHz has more channels and higher speed but shorter range.",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Compared with 2.4 GHz, what is true of 5 GHz Wi-Fi?",
+   "o": [
+    "Faster with less interference, but shorter range",
+    "Slower with longer range",
+    "Only works with wired devices",
+    "Cannot be encrypted"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "In which network model do all nodes share resources equally with no dedicated server?",
+   "o": [
+    "Peer-to-peer",
+    "Client-server",
+    "Mainframe",
+    "Star"
+   ],
+   "w": "Lesson 4.1.1: P2P has no servers or clients, just nodes.",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which part of the CIA triad ensures data is not altered in transit?",
+   "o": [
+    "Integrity",
+    "Confidentiality",
+    "Availability",
+    "Authentication"
+   ],
+   "w": "Confidentiality = encryption/secrecy. Availability = uptime.",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Requiring a password plus a code from a phone app is an example of what?",
+   "o": [
+    "Multifactor authentication",
+    "Single sign-on",
+    "Least privilege",
+    "Encryption"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which principle gives users only the access they need to do their jobs?",
+   "o": [
+    "Least privilege",
+    "Defense in depth",
+    "Separation of networks",
+    "Nonrepudiation"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which attack floods a server with traffic from many compromised machines to make it unavailable?",
+   "o": [
+    "Distributed denial-of-service (DDoS)",
+    "Phishing",
+    "SQL injection",
+    "Man-in-the-middle"
+   ],
+   "w": "A botnet often supplies the traffic.",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which attack secretly intercepts and possibly alters communication between two parties?",
+   "o": [
+    "Man-in-the-middle",
+    "DDoS",
+    "Brute force",
+    "Worm"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which attack inserts malicious database commands into a web form field?",
+   "o": [
+    "SQL injection",
+    "Phishing",
+    "Swarm attack",
+    "Spoofing"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which malware encrypts a victim's files and demands payment?",
+   "o": [
+    "Ransomware",
+    "Adware",
+    "Rootkit",
+    "Worm"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which malware hides deep in the OS to conceal its presence and keep privileged access?",
+   "o": [
+    "Rootkit",
+    "Adware",
+    "Macro virus",
+    "Trojan"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which emerging attack type runs in memory using legitimate system tools, leaving few files to detect?",
+   "o": [
+    "Fileless attack",
+    "Boot sector virus",
+    "Macro virus",
+    "Companion virus"
+   ],
+   "w": "ConnectWise reading (with 5G swarm attacks).",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Per GeeksforGeeks, which type of system hardening secures a data server's ports, data, permissions, and functions?",
+   "o": [
+    "Server hardening",
+    "Database hardening",
+    "Network hardening",
+    "Operating system hardening"
+   ],
+   "w": "Course reading definition.",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which type of system hardening involves uninstalling unnecessary device drivers and services?",
+   "o": [
+    "Operating system hardening",
+    "Network hardening",
+    "Software application hardening",
+    "Server hardening"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which type of system hardening secures the communication channel, for example with an IDS, firewalls, and encrypted traffic?",
+   "o": [
+    "Network hardening",
+    "Database hardening",
+    "Application hardening",
+    "OS hardening"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which hardening practice reduces the attack surface the most?",
+   "o": [
+    "Disabling unnecessary services, protocols, and ports",
+    "Adding more user accounts",
+    "Leaving default passwords in place",
+    "Turning off logging"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which organizations publish system hardening standards named in the course reading?",
+   "o": [
+    "NIST and CIS Benchmarks",
+    "IEEE and W3C",
+    "ISO and ANSI only",
+    "FCC and FTC"
+   ],
+   "w": "GfG names NIST, CIS and Microsoft.",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which CISA recommendation manages network devices over a separate, dedicated path instead of the production network?",
+   "o": [
+    "Out-of-band (OOB) management",
+    "VRF",
+    "Port forwarding",
+    "NAT"
+   ],
+   "w": "CISA ST18-001.",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Which CISA recommendation involves dividing a network so a breach in one part cannot easily spread?",
+   "o": [
+    "Segment and segregate networks and functions",
+    "Validate hardware integrity",
+    "Use default credentials",
+    "Disable logging"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "Per the Clutch reading, which three factors are combined to estimate the risk of each software feature?",
+   "o": [
+    "Volatility, completeness, and complexity",
+    "Cost, time, and scope",
+    "Speed, size, and security",
+    "Usability, reliability, and availability"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "In the Clutch risk model, what does completeness measure?",
+   "o": [
+    "How much is known about the feature",
+    "How likely the feature is to change",
+    "How hard the feature is to build",
+    "How many users need the feature"
+   ],
+   "w": "Volatility = change; complexity = difficulty.",
+   "s": "reading"
+  },
+  {
+   "t": "NET",
+   "q": "According to the Clutch reading, which work should a team tackle first?",
+   "o": [
+    "The riskiest steps",
+    "The easiest features",
+    "The user interface",
+    "Documentation"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NFR",
+   "q": "What is the difference between functional and nonfunctional requirements?",
+   "o": [
+    "Functional = what the system does; nonfunctional = how well it performs",
+    "Functional = hardware; nonfunctional = software",
+    "Functional are optional; nonfunctional are required",
+    "There is no difference"
+   ],
+   "w": "AltexSoft.",
+   "s": "reading"
+  },
+  {
+   "t": "NFR",
+   "q": "Nonfunctional requirements are also known as what?",
+   "o": [
+    "Quality attributes",
+    "Use cases",
+    "User stories",
+    "Features"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NFR",
+   "q": "Search results must appear within 3 seconds for 90% of searches. Which NFR is this?",
+   "o": [
+    "Performance",
+    "Scalability",
+    "Usability",
+    "Portability"
+   ],
+   "w": "How fast the system returns results.",
+   "s": "reading"
+  },
+  {
+   "t": "NFR",
+   "q": "A site must handle 1,000,000 simultaneous visits without slowing down. Which NFR is this?",
+   "o": [
+    "Scalability",
+    "Performance",
+    "Availability",
+    "Compatibility"
+   ],
+   "w": "Performance under growing load = scalability.",
+   "s": "reading"
+  },
+  {
+   "t": "NFR",
+   "q": "Which type of scaling adds more machines to a server pool?",
+   "o": [
+    "Horizontal scaling",
+    "Vertical scaling",
+    "Diagonal scaling",
+    "Elastic pooling"
+   ],
+   "w": "Vertical = add CPU/RAM to the same machine.",
+   "s": "reading"
+  },
+  {
+   "t": "NFR",
+   "q": "Which type of scaling adds more CPU and RAM to an existing server?",
+   "o": [
+    "Vertical scaling",
+    "Horizontal scaling",
+    "Load balancing",
+    "Clustering"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NFR",
+   "q": "Software must run on Windows, macOS, and Linux without modification. Which NFR is this?",
+   "o": [
+    "Portability",
+    "Compatibility",
+    "Reliability",
+    "Localization"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NFR",
+   "q": "An ERP system must exchange data smoothly with the company's existing legacy software. Which NFR is this?",
+   "o": [
+    "Compatibility",
+    "Portability",
+    "Maintainability",
+    "Scalability"
+   ],
+   "w": "Compatibility = coexisting and interoperating with other systems.",
+   "s": "reading"
+  },
+  {
+   "t": "NFR",
+   "q": "A system must perform without failure in 95% of use cases during a month. Which NFR is this?",
+   "o": [
+    "Reliability",
+    "Availability",
+    "Performance",
+    "Maintainability"
+   ],
+   "w": "Reliability is often tracked as mean time to failure.",
+   "s": "reading"
+  },
+  {
+   "t": "NFR",
+   "q": "The mean time to restore the system (MTTRS) after a failure must not exceed 10 minutes. Which NFR is this?",
+   "o": [
+    "Maintainability",
+    "Reliability",
+    "Availability",
+    "Usability"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NFR",
+   "q": "Which NFR depends on both reliability and maintainability, per AltexSoft?",
+   "o": [
+    "Availability",
+    "Portability",
+    "Usability",
+    "Localization"
+   ],
+   "w": "Downtime depends on how often a system fails and how fast it's fixed.",
+   "s": "reading"
+  },
+  {
+   "t": "NFR",
+   "q": "A payment gateway must be PCI DSS compliant. Which NFR is this?",
+   "o": [
+    "Security",
+    "Compatibility",
+    "Performance",
+    "Usability"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NFR",
+   "q": "Users must find any product within three clicks of the homepage. Which NFR is this?",
+   "o": [
+    "Usability",
+    "Performance",
+    "Scalability",
+    "Portability"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NFR",
+   "q": "Which is one of the Nielsen Norman Group's five usability dimensions?",
+   "o": [
+    "Learnability",
+    "Scalability",
+    "Portability",
+    "Availability"
+   ],
+   "w": "Learnability, efficiency, memorability, errors, satisfaction.",
+   "s": "reading"
+  },
+  {
+   "t": "NFR",
+   "q": "An iOS app must support iPhones running iOS 15, 16, and 17. Which NFR does AltexSoft classify this as?",
+   "o": [
+    "Compatibility",
+    "Portability",
+    "Reliability",
+    "Usability"
+   ],
+   "w": "AltexSoft's compatibility example.",
+   "s": "reading"
+  },
+  {
+   "t": "NFR",
+   "q": "Which document typically records both functional and nonfunctional requirements?",
+   "o": [
+    "Software requirements specification (SRS)",
+    "Network diagram",
+    "Change log",
+    "README"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "NFR",
+   "q": "What makes a nonfunctional requirement well written?",
+   "o": [
+    "It is specific, measurable, and testable",
+    "It is vague so it stays flexible",
+    "It avoids numbers",
+    "It only describes features"
+   ],
+   "w": "\"Respond within 2 seconds,\" not \"be fast.\"",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "What is an integrated development environment (IDE)?",
+   "o": [
+    "A single application combining a code editor, compiler/interpreter, and debugger",
+    "A plain text editor",
+    "A type of operating system",
+    "A version control server"
+   ],
+   "w": "GfG Top 10 IDEs reading.",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "Which IDE is made by JetBrains and is popular for Java and Kotlin?",
+   "o": [
+    "IntelliJ IDEA",
+    "NetBeans",
+    "Eclipse",
+    "Visual Studio"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "Which IDE is designed specifically for Python development?",
+   "o": [
+    "PyCharm",
+    "NetBeans",
+    "Xcode",
+    "Code::Blocks"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "Which IDE is Apple's tool for building macOS and iOS apps?",
+   "o": [
+    "Xcode",
+    "Android Studio",
+    "NetBeans",
+    "BlueJ"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "Which IDE is the official tool for building Android apps?",
+   "o": [
+    "Android Studio",
+    "Xcode",
+    "Visual Studio",
+    "Dreamweaver"
+   ],
+   "w": "Built on IntelliJ IDEA.",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "Which open-source IDE, maintained by Apache, is used mainly for Java?",
+   "o": [
+    "NetBeans",
+    "Visual Studio",
+    "PyCharm Professional",
+    "Xcode"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "Which lightweight IDE is popular for C and C++?",
+   "o": [
+    "Code::Blocks",
+    "PyCharm",
+    "Android Studio",
+    "Dreamweaver"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "Which IDE feature colors keywords, strings, and comments differently?",
+   "o": [
+    "Syntax/keyword highlighting",
+    "Autocomplete",
+    "Breakpoints",
+    "Refactoring"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "Which IDE feature safely renames or restructures code throughout a project?",
+   "o": [
+    "Refactoring",
+    "Line numbering",
+    "Keyword highlighting",
+    "Breakpoints"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "Which IDE feature automatically indents and spaces code consistently?",
+   "o": [
+    "Automatic formatting",
+    "Autocomplete",
+    "Debugging",
+    "Compiling"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "What is a disadvantage of a plain text editor compared with an IDE?",
+   "o": [
+    "It usually lacks a built-in debugger and compiler",
+    "It uses more memory",
+    "It is slower to open",
+    "It cannot save files"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "Which is a lightweight text editor rather than a full IDE?",
+   "o": [
+    "Notepad++",
+    "IntelliJ IDEA",
+    "Visual Studio",
+    "Eclipse"
+   ],
+   "w": "Also Sublime Text and Vim.",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "A beginner wants to quickly edit a small HTML file with no setup. Which tool is most appropriate?",
+   "o": [
+    "A text editor",
+    "A full enterprise IDE",
+    "A hypervisor",
+    "A database client"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "Which type of language is translated line by line at run time instead of ahead of time?",
+   "o": [
+    "Interpreted",
+    "Compiled",
+    "Assembled",
+    "Markup"
+   ],
+   "w": "Python and JavaScript are interpreted.",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "What does the Java compiler produce that the JVM then runs?",
+   "o": [
+    "Bytecode",
+    "Machine code for one CPU",
+    "HTML",
+    "SQL"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "Which language is used to query relational databases?",
+   "o": [
+    "SQL",
+    "HTML",
+    "CSS",
+    "PowerShell"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "Which tool translates assembly language into machine code?",
+   "o": [
+    "Assembler",
+    "Compiler",
+    "Interpreter",
+    "Linker"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "IDE",
+   "q": "Which scripting language is native to Linux shells?",
+   "o": [
+    "Bash",
+    "PowerShell",
+    "Batch",
+    "VBScript"
+   ],
+   "w": ".bat = Windows batch, .ps1 = PowerShell, .sh = Bash.",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "In the MEAN stack, which component provides the user interface?",
+   "o": [
+    "Angular",
+    "Node.js",
+    "Express",
+    "MongoDB"
+   ],
+   "w": "Node = runtime, Express = web framework, MongoDB = data.",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "In the MEAN stack, which component is the JavaScript runtime that runs on the server?",
+   "o": [
+    "Node.js",
+    "Angular",
+    "Express",
+    "MongoDB"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "Which stack replaces Angular with React?",
+   "o": [
+    "MERN",
+    "MEAN",
+    "LAMP",
+    "MEVN"
+   ],
+   "w": "MEVN uses Vue.",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "Why do many developers find the MEAN and MERN stacks easy to learn?",
+   "o": [
+    "JavaScript is used throughout the stack",
+    "They require no database",
+    "They only run on Windows",
+    "They have no front end"
+   ],
+   "w": "MongoDB reading.",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "In front-end development, which technology defines the structure of a page, such as sections and tables?",
+   "o": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SQL"
+   ],
+   "w": "CSS = styling. JS = dynamic behavior.",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "Which front-end technology controls colors, fonts, and layout styling?",
+   "o": [
+    "CSS",
+    "HTML",
+    "Node.js",
+    "PHP"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "Which components make up a back-end (server-side) tech stack?",
+   "o": [
+    "Database, server, framework, and operating system",
+    "HTML, CSS, and JavaScript",
+    "Monitor, keyboard, and mouse",
+    "React and Vue"
+   ],
+   "w": "MongoDB reading.",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "Which are examples of runtime environments in a tech stack?",
+   "o": [
+    "JRE, Node.js, and .NET CLR",
+    "HTML and CSS",
+    "MySQL and MongoDB",
+    "Apache and Nginx"
+   ],
+   "w": "A runtime provides cross-platform compatibility.",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "What does a web server such as Apache or Nginx do?",
+   "o": [
+    "Receives HTTP requests from clients, gets data, and returns responses",
+    "Styles web pages",
+    "Stores data in documents",
+    "Compiles Java code"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "Which are web application frameworks?",
+   "o": [
+    "Express, Spring, Django, and Rails",
+    "MongoDB and MySQL",
+    "HTML and CSS",
+    "Windows and Linux"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "Which is a NoSQL database?",
+   "o": [
+    "CouchDB",
+    "MySQL",
+    "Oracle",
+    "SQL Server"
+   ],
+   "w": "NoSQL: MongoDB, CouchDB, Redis.",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "Which is a lightweight front-end choice the MongoDB reading suggests for a single-page application?",
+   "o": [
+    "React",
+    "Django",
+    "Spring",
+    "Rails"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "Which factor is NOT one the course reading lists for choosing a tech stack?",
+   "o": [
+    "The developer's favorite color scheme",
+    "Purpose of the application",
+    "Time to production",
+    "Scalability and security"
+   ],
+   "w": "Factors: purpose, design/UX, time to production, cost, scalability, security.",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "Choosing technologies your team already knows mainly reduces what?",
+   "o": [
+    "Development time and cost",
+    "Security",
+    "Scalability",
+    "Storage"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "How much RAM does the course say is needed for 3D modeling and drone video editing?",
+   "o": [
+    "32-64 GB plus video RAM (VRAM)",
+    "4 GB",
+    "8 GB",
+    "2 GB"
+   ],
+   "w": "Lesson 4.1.1.",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "What amount of RAM does the course suggest for everyday use such as spreadsheets and running Windows?",
+   "o": [
+    "A minimum of 4 GB",
+    "64 GB",
+    "128 GB",
+    "1 GB"
+   ],
+   "w": "Entertainment and media work: 8-16 GB.",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "Why is mixing RAM modules of different brands and speeds discouraged?",
+   "o": [
+    "It can cause instability, and memory runs at the slowest module's speed",
+    "It doubles capacity",
+    "It disables the CPU cache",
+    "It is required for dual channel"
+   ],
+   "w": "CGDirector reading.",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "Which storage option attaches to the network and serves files to many users?",
+   "o": [
+    "NAS",
+    "DAS",
+    "Internal SSD",
+    "USB flash drive"
+   ],
+   "w": "SAN = high-speed block storage network for servers. DAS = directly attached.",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "Which storage solution provides block-level storage to servers over a dedicated high-speed network?",
+   "o": [
+    "Storage area network (SAN)",
+    "Network-attached storage (NAS)",
+    "External USB drive",
+    "Optical library"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "Which hard drive interface is common in enterprise servers and is SCSI's serial successor?",
+   "o": [
+    "SAS",
+    "PATA",
+    "IDE",
+    "USB 2.0"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "A user needs portable storage to move files between office computers. Which is the best fit?",
+   "o": [
+    "External USB drive",
+    "Internal 3.5\" HDD",
+    "SAN",
+    "Tape library"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "In a client-server network, where are shared resources managed?",
+   "o": [
+    "On the server",
+    "On each client equally",
+    "On the switch",
+    "On the router"
+   ],
+   "w": "Lesson 4.1.1.",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "Which network type connects offices in different cities?",
+   "o": [
+    "WAN",
+    "LAN",
+    "PAN",
+    "VLAN"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "A graphic designer runs Photoshop with large files. What does the course's RAM reading suggest?",
+   "o": [
+    "8-16 GB minimum, up to 32 GB for power users",
+    "2 GB",
+    "4 GB is ideal",
+    "128 GB minimum"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "A database server must keep running if one drive fails, with good read performance. What is the best configuration?",
+   "o": [
+    "RAID 1 or RAID 10",
+    "RAID 0",
+    "A single HDD",
+    "A USB flash drive"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "A gaming PC owner wants the fastest boot and load times. Which drive is best?",
+   "o": [
+    "NVMe M.2 SSD",
+    "5400 RPM HDD",
+    "SSHD",
+    "Tape drive"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "CUST",
+   "q": "Which full-stack example does the MongoDB reading give?",
+   "o": [
+    "Angular UI, Django logic, MongoDB data",
+    "HTML only",
+    "MySQL only",
+    "Windows with Linux"
+   ],
+   "w": "",
+   "s": "reading"
+  },
+  {
+   "t": "OS",
+   "q": "A process has been loaded and is waiting only for its turn on the CPU. Which state is it in?",
+   "o": [
+    "Ready",
+    "Waiting (blocked)",
+    "Running",
+    "Terminated"
+   ],
+   "w": "Process states: new, ready, running, waiting, terminated. Waiting = paused for an event like I/O.",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "What does a process control block (PCB) store?",
+   "o": [
+    "A process's state, program counter, registers, and memory information",
+    "The contents of the hard drive",
+    "The BIOS settings",
+    "The list of installed applications"
+   ],
+   "w": "The PCB is what process control management uses to track each process.",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "What happens during a context switch?",
+   "o": [
+    "The OS saves one process's state and loads another's",
+    "The computer reboots",
+    "The kernel is reinstalled",
+    "Memory is defragmented"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "What is a thread?",
+   "o": [
+    "A unit of execution within a process that shares the process's memory",
+    "A separate program with its own memory space",
+    "A type of cable",
+    "A file system"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "Two processes each hold a resource the other needs, so neither can continue. What is this called?",
+   "o": [
+    "Deadlock",
+    "Thrashing",
+    "Paging",
+    "Spooling"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "A system spends more time swapping pages to disk than running programs. What is this called?",
+   "o": [
+    "Thrashing",
+    "Deadlock",
+    "Caching",
+    "Pipelining"
+   ],
+   "w": "Fix: add RAM or run fewer programs.",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "What is a system call?",
+   "o": [
+    "A request from a program to the OS kernel for a service",
+    "A phone call to tech support",
+    "A hardware interrupt from the keyboard",
+    "A BIOS setting"
+   ],
+   "w": "Programs usually reach system calls through an API (POSIX or Windows API).",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "In which CPU mode does the OS kernel run with full access to hardware?",
+   "o": [
+    "Kernel (supervisor) mode",
+    "User mode",
+    "Safe mode",
+    "Compatibility mode"
+   ],
+   "w": "Applications run in user mode and use system calls to request privileged work.",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "Which OS technique holds print jobs in a queue on disk so the printer can process them one at a time?",
+   "o": [
+    "Spooling",
+    "Paging",
+    "Caching",
+    "Swapping"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "Which operating system is cloud-based and relies mainly on web apps?",
+   "o": [
+    "Chrome OS",
+    "Windows 11 Pro",
+    "Red Hat Enterprise Linux",
+    "z/OS"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "Which mobile operating system is closed source and runs only on Apple devices?",
+   "o": [
+    "iOS",
+    "Android",
+    "Linux",
+    "Chrome OS"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "What is the main benefit of virtual memory?",
+   "o": [
+    "Programs can use more memory than is physically installed",
+    "It makes the CPU faster",
+    "It replaces the hard drive",
+    "It encrypts RAM"
+   ],
+   "w": "Cost: it's slower than RAM because it lives on the drive.",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "Which OS processes jobs in groups with no user interaction while they run?",
+   "o": [
+    "Batch",
+    "Real-time",
+    "Interactive time-sharing",
+    "Embedded"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "Which interface uses windows, icons, menus, and a pointer?",
+   "o": [
+    "GUI",
+    "CLI",
+    "API",
+    "BIOS"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "OS",
+   "q": "Which is an advantage of developing software on Linux?",
+   "o": [
+    "It is open source and free, and widely used on servers",
+    "It is the only OS that supports Python",
+    "It cannot be customized",
+    "It has no command line"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "Which firmware supports GPT partitions, Secure Boot, and boot drives larger than 2 TB?",
+   "o": [
+    "UEFI",
+    "Legacy BIOS",
+    "CMOS",
+    "POST"
+   ],
+   "w": "Legacy BIOS uses MBR (2 TB limit).",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "A computer keeps losing its date and time settings after shutdown. What is the most likely cause?",
+   "o": [
+    "A failing CMOS battery",
+    "A bad hard drive",
+    "Too little RAM",
+    "An overheating CPU"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "What does the power-on self-test (POST) do?",
+   "o": [
+    "Checks core hardware before the OS loads",
+    "Installs drivers",
+    "Defragments the drive",
+    "Updates the BIOS"
+   ],
+   "w": "Beep codes report POST failures.",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "A PC randomly reboots and shows blue screens that point to memory errors. Which tool should be run?",
+   "o": [
+    "Windows Memory Diagnostic / MemTest86",
+    "Disk Cleanup",
+    "Defragmenter",
+    "Task Scheduler"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "Which motherboard component manages communication between the CPU, memory, and peripherals?",
+   "o": [
+    "Chipset",
+    "CMOS battery",
+    "Heat sink",
+    "Power supply"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "What does a higher CPU clock speed (GHz) mean?",
+   "o": [
+    "More instruction cycles per second per core",
+    "More cores",
+    "More cache",
+    "More RAM"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "Which workload benefits most from many CPU cores?",
+   "o": [
+    "Running many VMs or rendering video",
+    "Typing a document",
+    "Reading email",
+    "Browsing one web page"
+   ],
+   "w": "Single-threaded apps benefit more from clock speed.",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "Which storage protocol was designed for flash and greatly reduces latency compared with AHCI/SATA?",
+   "o": [
+    "NVMe",
+    "IDE",
+    "SCSI",
+    "PATA"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "A magnetic hard drive has become slow after years of use, with files scattered across the platters. What should be done?",
+   "o": [
+    "Defragment the drive",
+    "Run TRIM",
+    "Replace the RAM",
+    "Enable hyper-threading"
+   ],
+   "w": "Defragment HDDs only, never SSDs.",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "What causes a head crash in a magnetic hard drive?",
+   "o": [
+    "The read/write head touches the spinning platter",
+    "The SSD runs out of write cycles",
+    "The RAM overheats",
+    "The CMOS battery dies"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "Which list orders memory from fastest to slowest?",
+   "o": [
+    "Registers, cache, RAM, SSD, HDD",
+    "RAM, cache, registers, HDD, SSD",
+    "HDD, SSD, RAM, cache, registers",
+    "Cache, registers, SSD, RAM, HDD"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "Which expansion card has its own dedicated memory (VRAM) for graphics?",
+   "o": [
+    "Discrete GPU",
+    "Network card",
+    "Sound card",
+    "RAID controller"
+   ],
+   "w": "Integrated graphics share system RAM.",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "What is the most likely cause when a new graphics card makes the PC shut down under load?",
+   "o": [
+    "The power supply wattage is too low",
+    "The monitor is too large",
+    "The CPU cache is too small",
+    "The mouse is incompatible"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "Which statement about cache memory is true?",
+   "o": [
+    "It holds frequently used data close to the CPU to reduce access time",
+    "It is slower than RAM",
+    "It is a type of hard drive",
+    "It is nonvolatile"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "When the CPU finds the data it needs in cache, what is it called?",
+   "o": [
+    "Cache hit",
+    "Cache miss",
+    "Page fault",
+    "Interrupt"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "Which SSD form factor plugs directly into the motherboard like a stick of gum?",
+   "o": [
+    "M.2",
+    "2.5-inch",
+    "3.5-inch",
+    "PCIe add-in card"
+   ],
+   "w": "M.2 can be SATA or NVMe.",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "Which RAID level stripes data with distributed parity across at least three drives?",
+   "o": [
+    "RAID 5",
+    "RAID 1",
+    "RAID 0",
+    "RAID 10"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "HW",
+   "q": "A RAID 0 array with three drives loses one drive. What happens?",
+   "o": [
+    "All data on the array is lost",
+    "Nothing; the array keeps running",
+    "The array becomes RAID 5",
+    "Only one-third of the data is lost"
+   ],
+   "w": "RAID 0 has no redundancy.",
+   "s": "extra"
+  },
+  {
+   "t": "VE",
+   "q": "In virtualization, what is the host?",
+   "o": [
+    "The physical computer whose resources the VMs use",
+    "The VM's operating system",
+    "The virtual network card",
+    "The cloud provider's website"
+   ],
+   "w": "Guest = the OS running inside the VM.",
+   "s": "extra"
+  },
+  {
+   "t": "VE",
+   "q": "Which is a common reason to use virtual machines?",
+   "o": [
+    "Server consolidation onto less hardware",
+    "To increase the number of physical servers",
+    "To avoid using an OS",
+    "To make RAM nonvolatile"
+   ],
+   "w": "Also testing, legacy apps and isolation.",
+   "s": "extra"
+  },
+  {
+   "t": "VE",
+   "q": "What happens to other VMs on the same host if one guest OS crashes?",
+   "o": [
+    "They keep running because VMs are isolated",
+    "They all crash",
+    "The host reboots automatically",
+    "They lose their network"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "VE",
+   "q": "Which hypervisor feature moves a running VM to another host with no downtime?",
+   "o": [
+    "Live migration",
+    "Snapshot",
+    "Cloning",
+    "Sandboxing"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "VE",
+   "q": "Which describes memory overcommitment in a hypervisor?",
+   "o": [
+    "Assigning VMs more total RAM than the host physically has",
+    "Using RAM as a hard drive",
+    "Disabling virtual memory",
+    "Installing ECC memory"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "VE",
+   "q": "What connects VMs to each other and to the host's physical network adapter?",
+   "o": [
+    "Virtual switch",
+    "Patch panel",
+    "Hub",
+    "Repeater"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "VE",
+   "q": "Which VM network mode lets the VM reach the internet by sharing the host's IP address?",
+   "o": [
+    "NAT",
+    "Bridged",
+    "Internal",
+    "None"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "VE",
+   "q": "Which VM network mode allows communication only between the VMs and the host?",
+   "o": [
+    "Host-only",
+    "Bridged",
+    "NAT",
+    "Public"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "VE",
+   "q": "Which file stores a VM's virtual hard disk?",
+   "o": [
+    "VHD/VHDX or VMDK",
+    "EXE",
+    "MP4",
+    "ISO only"
+   ],
+   "w": "An ISO is usually the install media.",
+   "s": "extra"
+  },
+  {
+   "t": "VE",
+   "q": "Why might a company run an old application in a VM?",
+   "o": [
+    "The app needs a legacy OS that can't run on current hardware",
+    "VMs make old apps faster than new hardware",
+    "VMs remove the need for licenses",
+    "Old apps cannot run on physical machines"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "VE",
+   "q": "Which resource does each running VM need from the host, which limits how many can run at once?",
+   "o": [
+    "RAM",
+    "Monitor size",
+    "Keyboard",
+    "Printer"
+   ],
+   "w": "Also CPU and disk.",
+   "s": "extra"
+  },
+  {
+   "t": "VE",
+   "q": "Which security practice applies to guest VMs just as to physical machines?",
+   "o": [
+    "Patching the OS and running antivirus",
+    "Disabling all passwords",
+    "Sharing admin accounts",
+    "Turning off the firewall"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Which cloud characteristic lets resources scale out and back in quickly to match demand?",
+   "o": [
+    "Rapid elasticity",
+    "Measured service",
+    "Resource pooling",
+    "On-demand self-service"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Which is an example of SaaS?",
+   "o": [
+    "Microsoft 365 web apps",
+    "Renting a VM on AWS EC2",
+    "Google App Engine",
+    "A bare metal server"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Which deployment model mixes on-premises/private cloud resources with public cloud?",
+   "o": [
+    "Hybrid",
+    "Community",
+    "Private",
+    "Public"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Which deployment model offers resources to the general public over the internet, such as AWS or Azure?",
+   "o": [
+    "Public",
+    "Private",
+    "Community",
+    "Hybrid"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CLOUD",
+   "q": "What does XaaS (anything as a service) describe?",
+   "o": [
+    "Delivering any IT capability as a cloud service",
+    "A type of hypervisor",
+    "A container engine",
+    "A RAID level"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CLOUD",
+   "q": "In IaaS, who is responsible for patching the guest operating system?",
+   "o": [
+    "The customer",
+    "The cloud provider",
+    "The hardware vendor",
+    "Nobody"
+   ],
+   "w": "In SaaS the provider manages nearly everything.",
+   "s": "extra"
+  },
+  {
+   "t": "CLOUD",
+   "q": "How fast do containers typically start compared with VMs?",
+   "o": [
+    "Seconds or less, because there is no OS to boot",
+    "Slower, because they boot a full OS",
+    "The same",
+    "Only after a host reboot"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Which statement about containers and VMs is true?",
+   "o": [
+    "They can be used together; containers often run inside VMs",
+    "They can never be used together",
+    "Containers replace hypervisors on all servers",
+    "VMs are always smaller than containers"
+   ],
+   "w": "IBM reading.",
+   "s": "extra"
+  },
+  {
+   "t": "CLOUD",
+   "q": "Which cloud service model would a developer pick to deploy code without managing servers or the OS?",
+   "o": [
+    "PaaS",
+    "IaaS",
+    "On-premises",
+    "HaaS"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "What is the main purpose of a router?",
+   "o": [
+    "To forward packets between different networks",
+    "To connect devices on the same LAN by MAC address",
+    "To regenerate a weak signal",
+    "To store files"
+   ],
+   "w": "Lesson 3.3 essential question.",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "On which OSI layer does a switch operate?",
+   "o": [
+    "Layer 2 (Data Link)",
+    "Layer 1 (Physical)",
+    "Layer 3 (Network)",
+    "Layer 7 (Application)"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "On which OSI layer does a router operate?",
+   "o": [
+    "Layer 3 (Network)",
+    "Layer 2 (Data Link)",
+    "Layer 1 (Physical)",
+    "Layer 4 (Transport)"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "What is the default gateway on a host?",
+   "o": [
+    "The router address used to reach other networks",
+    "The DNS server",
+    "The switch's MAC address",
+    "The loopback address"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "What does a subnet mask do?",
+   "o": [
+    "Separates the network portion of an IP address from the host portion",
+    "Encrypts traffic",
+    "Assigns MAC addresses",
+    "Blocks ports"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which technology lets many private IP addresses share one public IP address?",
+   "o": [
+    "NAT",
+    "DNS",
+    "ARP",
+    "VLAN"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which technology creates an encrypted tunnel over the internet for remote access?",
+   "o": [
+    "VPN",
+    "VLAN",
+    "NAT",
+    "DHCP"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which technology logically separates devices on the same switch into different broadcast domains?",
+   "o": [
+    "VLAN",
+    "VPN",
+    "NAT",
+    "DMZ"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which network zone holds public-facing servers, separated from the internal LAN?",
+   "o": [
+    "DMZ (screened subnet)",
+    "VLAN 1",
+    "Loopback",
+    "Intranet core"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which is the current strongest Wi-Fi security standard?",
+   "o": [
+    "WPA3",
+    "WEP",
+    "WPA",
+    "Open"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which port does DNS use?",
+   "o": [
+    "53",
+    "25",
+    "110",
+    "143"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which ports does FTP use?",
+   "o": [
+    "20 and 21",
+    "22 and 23",
+    "67 and 68",
+    "80 and 443"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which protocol retrieves email and keeps messages synchronized on the server across devices?",
+   "o": [
+    "IMAP (port 143)",
+    "POP3 (port 110)",
+    "SMTP (port 25)",
+    "SNMP (port 161)"
+   ],
+   "w": "POP3 typically downloads and removes messages from the server.",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which attack uses fraudulent emails that impersonate trusted organizations?",
+   "o": [
+    "Phishing",
+    "DDoS",
+    "SQL injection",
+    "Rootkit"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which attack exploits a vulnerability before the vendor has released a patch?",
+   "o": [
+    "Zero-day",
+    "Brute force",
+    "Phishing",
+    "Spoofing"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which attack repeatedly tries password combinations until one works?",
+   "o": [
+    "Brute force",
+    "Spoofing",
+    "Man-in-the-middle",
+    "Worm"
+   ],
+   "w": "Mitigation: account lockout and MFA.",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "What is a network of compromised computers controlled remotely by an attacker?",
+   "o": [
+    "Botnet",
+    "Rootkit",
+    "VLAN",
+    "Honeypot"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which topology combines two or more topologies, such as star and bus?",
+   "o": [
+    "Hybrid",
+    "Mesh",
+    "Ring",
+    "Point-to-point"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "What is a key disadvantage of a star topology?",
+   "o": [
+    "The central device is a single point of failure",
+    "One broken cable takes down the whole network",
+    "It is the most expensive to cable",
+    "It cannot be expanded"
+   ],
+   "w": "One broken cable only affects one node.",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which fiber type carries signals over long distances using a single light path?",
+   "o": [
+    "Single-mode fiber",
+    "Multimode fiber",
+    "Coaxial cable",
+    "Cat6"
+   ],
+   "w": "Multimode = shorter distances, cheaper.",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Cat6 cable supports 10 Gbps up to what distance?",
+   "o": [
+    "55 meters",
+    "100 meters",
+    "500 meters",
+    "10 meters"
+   ],
+   "w": "Cat6a does 10 Gbps at 100 m.",
+   "s": "extra"
+  },
+  {
+   "t": "NET",
+   "q": "Which attack falsifies a source address to impersonate another device?",
+   "o": [
+    "Spoofing",
+    "Brute force",
+    "Ransomware",
+    "Worm"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NFR",
+   "q": "Which NFR describes how easily administrators can monitor, configure, and control a system?",
+   "o": [
+    "Manageability",
+    "Portability",
+    "Localization",
+    "Usability"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NFR",
+   "q": "A web app must work in Chrome, Firefox, Safari, and Edge with consistent layout. Which NFR is this?",
+   "o": [
+    "Portability",
+    "Scalability",
+    "Reliability",
+    "Maintainability"
+   ],
+   "w": "AltexSoft portability example.",
+   "s": "extra"
+  },
+  {
+   "t": "NFR",
+   "q": "A system must be available 98% of the time each month. Which NFR is this?",
+   "o": [
+    "Availability",
+    "Reliability",
+    "Performance",
+    "Usability"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NFR",
+   "q": "The checkout page error rate must not exceed 10%. Which NFR is this?",
+   "o": [
+    "Usability",
+    "Security",
+    "Scalability",
+    "Portability"
+   ],
+   "w": "AltexSoft usability example.",
+   "s": "extra"
+  },
+  {
+   "t": "NFR",
+   "q": "Which metric is often used to express reliability?",
+   "o": [
+    "Mean time to failure / percentage of failure-free operation",
+    "Mean time to restore",
+    "Pages per minute",
+    "Number of supported browsers"
+   ],
+   "w": "MTTR(S) = maintainability.",
+   "s": "extra"
+  },
+  {
+   "t": "NFR",
+   "q": "Which service lets remote users dial or connect in to access network resources?",
+   "o": [
+    "Remote access service (RAS)",
+    "APIPA",
+    "DHCP relay",
+    "Load balancing"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NFR",
+   "q": "Which service forwards DHCP requests to a DHCP server on a different subnet?",
+   "o": [
+    "DHCP relay",
+    "APIPA",
+    "DNS",
+    "NAT"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NFR",
+   "q": "Which Microsoft directory service runs on a domain controller to manage users and computers?",
+   "o": [
+    "Active Directory",
+    "Samba",
+    "Directory Utility",
+    "Apache Directory"
+   ],
+   "w": "Samba = Windows-compatible file/print sharing on Linux; Directory Utility = macOS.",
+   "s": "extra"
+  },
+  {
+   "t": "NFR",
+   "q": "A dashboard should refresh within 10 seconds of receiving new data. Which NFR is this?",
+   "o": [
+    "Performance",
+    "Availability",
+    "Compatibility",
+    "Localization"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "NFR",
+   "q": "Which NFR is about keeping a system stable and fast as users, data, or modules grow?",
+   "o": [
+    "Scalability",
+    "Portability",
+    "Usability",
+    "Maintainability"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "IDE",
+   "q": "Which is a lightweight, free, open-source code editor from Microsoft, distinct from Visual Studio?",
+   "o": [
+    "Visual Studio Code",
+    "Visual Studio Enterprise",
+    "Eclipse",
+    "NetBeans"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "IDE",
+   "q": "How does Eclipse support many languages besides Java?",
+   "o": [
+    "Through plug-ins",
+    "It doesn't; it only supports Java",
+    "Through a built-in emulator",
+    "Through PowerShell"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "IDE",
+   "q": "Which IDE feature flags errors like missing semicolons as you type?",
+   "o": [
+    "Syntax checking",
+    "Breakpoints",
+    "Refactoring",
+    "Line numbering"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "IDE",
+   "q": "Which IDE tool lets developers step through code line by line and inspect variables?",
+   "o": [
+    "Debugger",
+    "Compiler",
+    "Text editor",
+    "Linker"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "IDE",
+   "q": "What does a compiler do?",
+   "o": [
+    "Translates the whole source program into machine code before it runs",
+    "Runs code one line at a time",
+    "Formats code",
+    "Stores code in a repository"
+   ],
+   "w": "An interpreter translates and runs line by line.",
+   "s": "extra"
+  },
+  {
+   "t": "IDE",
+   "q": "Which language runs in the web browser to make pages interactive?",
+   "o": [
+    "JavaScript",
+    "Java",
+    "C++",
+    "SQL"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "IDE",
+   "q": "Why is HTML not considered a programming language?",
+   "o": [
+    "It is a markup language that structures content and has no logic",
+    "It is compiled",
+    "It only runs on servers",
+    "It is object-oriented"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "IDE",
+   "q": "What does Java's \"write once, run anywhere\" mean?",
+   "o": [
+    "Compiled bytecode runs on any system with a JVM",
+    "Java only runs on Windows",
+    "Java needs no compiler",
+    "Java code is interpreted by browsers"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "IDE",
+   "q": "Which PowerShell command follows the cmdlet Verb-Noun naming pattern?",
+   "o": [
+    "Get-Service",
+    "ipconfig",
+    "dir",
+    "ls -la"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "IDE",
+   "q": "Which file extension is a Windows batch script?",
+   "o": [
+    ".bat",
+    ".ps1",
+    ".sh",
+    ".py"
+   ],
+   "w": ".ps1 = PowerShell, .sh = Bash, .py = Python.",
+   "s": "extra"
+  },
+  {
+   "t": "IDE",
+   "q": "Which is an example of a proprietary (commercial) IDE?",
+   "o": [
+    "Visual Studio Enterprise",
+    "Eclipse",
+    "NetBeans",
+    "Code::Blocks"
+   ],
+   "w": "Eclipse, NetBeans and Code::Blocks are open source.",
+   "s": "extra"
+  },
+  {
+   "t": "IDE",
+   "q": "Which IDE feature integrates tools like Git to track code changes?",
+   "o": [
+    "Version control integration",
+    "Autocomplete",
+    "Line numbering",
+    "Keyword highlighting"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "IDE",
+   "q": "A team needs a cloud-based IDE they can use from any browser. Which IDE type fits?",
+   "o": [
+    "Cloud IDE",
+    "Desktop-only IDE",
+    "Mobile IDE",
+    "Text editor"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "A server has 128 GB RAM. The OS reserves 8 GB, and each VM needs 16 GB. What is the maximum number of VMs?",
+   "o": [
+    "7",
+    "8",
+    "6",
+    "9"
+   ],
+   "w": "(128-8)/16 = 7.5, round down to 7.",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "A laptop has 16 GB RAM. Windows needs 4 GB and a game needs 8 GB. How much RAM is left for other apps?",
+   "o": [
+    "4 GB",
+    "8 GB",
+    "12 GB",
+    "0 GB"
+   ],
+   "w": "16-4-8 = 4.",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "A user runs three apps needing 2 GB, 3 GB, and 6 GB, and the OS needs 4 GB. What is the minimum RAM?",
+   "o": [
+    "15 GB",
+    "11 GB",
+    "16 GB",
+    "12 GB"
+   ],
+   "w": "2+3+6+4 = 15. 'Minimum' means the exact sum.",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "A small office of five people wants to share a printer and files cheaply with no server. Which network setup fits?",
+   "o": [
+    "Peer-to-peer workgroup",
+    "Client-server domain",
+    "WAN",
+    "SAN"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "A company needs centralized user accounts, security policies, and file storage for 200 employees. Which network setup fits?",
+   "o": [
+    "Client-server with a domain controller",
+    "Peer-to-peer workgroup",
+    "PAN",
+    "Ad hoc wireless"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "Which back-end language powers the LAMP stack's application logic?",
+   "o": [
+    "PHP",
+    "JavaScript (Angular)",
+    "Swift",
+    "CSS"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "In the MEAN stack, what is Express?",
+   "o": [
+    "A web application framework that runs on Node.js",
+    "The database",
+    "The front-end UI framework",
+    "The operating system"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "Which web server is an alternative to Apache?",
+   "o": [
+    "Nginx",
+    "MySQL",
+    "React",
+    "Django"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "Which database type stores data in tables with rows and columns and uses SQL?",
+   "o": [
+    "Relational (e.g., MySQL, PostgreSQL)",
+    "Document (e.g., MongoDB)",
+    "Key-value (e.g., Redis)",
+    "Graph"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "Which data format is commonly used to exchange data between front end and back end, and resembles MongoDB documents?",
+   "o": [
+    "JSON",
+    "HTML",
+    "CSS",
+    "SQL"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "What lets the front end request data from the back end in a defined way?",
+   "o": [
+    "An API",
+    "A RAID array",
+    "A hypervisor",
+    "A VLAN"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "Which is a back-end (server-side) language or runtime?",
+   "o": [
+    "Node.js",
+    "CSS",
+    "HTML",
+    "Bootstrap"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "Which is a front-end styling framework?",
+   "o": [
+    "Bootstrap",
+    "Django",
+    "Spring",
+    "Express"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "A video editor wants faster renders and smooth playback of 4K footage. Which upgrade combination fits best?",
+   "o": [
+    "More CPU cores, more RAM, and a GPU with ample VRAM",
+    "A larger monitor",
+    "A 5400 RPM HDD",
+    "An optical drive"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "A user needs to store large media archives cheaply and rarely accesses them. Which storage is best?",
+   "o": [
+    "High-capacity magnetic HDD",
+    "NVMe SSD",
+    "RAM disk",
+    "L3 cache"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "Which interface is the standard consumer connection for internal 2.5\" and 3.5\" drives?",
+   "o": [
+    "SATA",
+    "SAS",
+    "SCSI",
+    "PATA"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "Which network connection is best for a desktop that needs the most stable, fastest link?",
+   "o": [
+    "Wired Ethernet",
+    "2.4 GHz Wi-Fi",
+    "Bluetooth",
+    "NFC"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "A developer's laptop will run Docker containers and two VMs. What should be prioritized?",
+   "o": [
+    "More RAM and CPU cores with virtualization support",
+    "A bigger screen",
+    "An optical drive",
+    "A faster webcam"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "What is a key reason to choose a full-stack approach for a web application?",
+   "o": [
+    "It covers both the user interface and the server-side logic and data",
+    "It removes the need for a database",
+    "It only needs HTML",
+    "It is only for mobile apps"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "Which tech stack benefit relates to strong documentation and an active community to get help?",
+   "o": [
+    "Support",
+    "Scalability",
+    "Efficiency",
+    "Flexibility"
+   ],
+   "w": "",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "A NAS will store backups for a small business. What protects against a single drive failure?",
+   "o": [
+    "Configuring the NAS drives in RAID 1 or RAID 5",
+    "Using one large drive",
+    "Using RAID 0",
+    "Disabling the NAS network port"
+   ],
+   "w": "Still keep an off-site backup.",
+   "s": "extra"
+  },
+  {
+   "t": "CUST",
+   "q": "Which drive type is designed to run 24/7 in a NAS?",
+   "o": [
+    "NAS-rated HDD",
+    "Desktop 5400 RPM laptop drive",
+    "USB flash drive",
+    "Optical drive"
+   ],
+   "w": "",
+   "s": "extra"
+  }
+ ]
+}

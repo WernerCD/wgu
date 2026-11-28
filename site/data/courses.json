@@ -1,0 +1,41 @@
+{
+ "updated": "2026-11-27",
+ "note": "status: current | done | planned | unknown. Edit this file to move a course; index.html and check_site.py read it.",
+ "courses": [
+  {
+   "code": "D386", "name": "Hardware and Operating Systems Essentials", "status": "current",
+   "started": "2026-11-18",
+   "assessment": "Objective assessment: 60 items, 120 minutes",
+   "progress": "Pre-assessment passed. Objective assessment booked for 2026-11-28.",
+   "competencies": ["Explains Design Decisions", "Develops Topologies", "Explains Configuration and Deployment"],
+   "practice": "d386.html"
+  },
+  {
+   "code": "D335", "name": "Introduction to Programming in Python", "status": "unknown",
+   "started": "2026-09-08",
+   "assessment": "Objective assessment: 15 coding items, 180 minutes",
+   "progress": "Pre-assessment passed 2026-09-20. Objective assessment sat 2026-10-24; result not recorded here yet.",
+   "competencies": ["Creates Basic Scripts", "Creates Control Flow", "Implements Packages, Modules, and Libraries"]
+  },
+  {
+   "code": "D385", "name": "Software Security and Testing", "status": "unknown",
+   "assessment": "",
+   "progress": "Study session in October 2026; status not recorded here yet."
+  },
+  {
+   "code": "D278", "name": "Scripting and Programming Foundations", "status": "unknown",
+   "assessment": "",
+   "progress": "zyBooks chapter notes saved; status not recorded here yet."
+  },
+  {
+   "code": "D197", "name": "Version Control", "status": "unknown",
+   "assessment": "Performance assessment (GitLab repository)",
+   "progress": "Performance assessment repository built; status not recorded here yet."
+  },
+  {
+   "code": "HJN1", "name": "Web Design", "status": "unknown",
+   "assessment": "Performance assessment tasks",
+   "progress": "Task 1 (Taniti island site) drafted; status not recorded here yet."
+  }
+ ]
+}

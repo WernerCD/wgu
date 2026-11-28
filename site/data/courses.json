@@ -1,41 +1,282 @@
 {
  "updated": "2026-11-27",
+ "source": "WGU degree plan, read 2026-11-27",
  "note": "status: current | done | planned | unknown. Edit this file to move a course; index.html and check_site.py read it.",
+ "degree": {
+  "name": "Bachelor of Science, Software Engineering (BSSWE to MSSWE)",
+  "total_cu": 175,
+  "earned_cu": 116,
+  "transfer_cu": 77
+ },
  "courses": [
   {
-   "code": "D386", "name": "Hardware and Operating Systems Essentials", "status": "current",
-   "started": "2026-11-18",
+   "code": "D386",
+   "name": "Hardware and Operating Systems Essentials",
+   "cu": 3,
+   "status": "current",
+   "term": "Term 3 (Sep 2026 - Feb 2027)",
+   "kind": "Objective",
+   "date": "2026-11-18 to 2027-01-30",
    "assessment": "Objective assessment: 60 items, 120 minutes",
    "progress": "Pre-assessment passed. Objective assessment booked for 2026-11-28.",
-   "competencies": ["Explains Design Decisions", "Develops Topologies", "Explains Configuration and Deployment"],
+   "competencies": [
+    "Explains Design Decisions",
+    "Develops Topologies",
+    "Explains Configuration and Deployment"
+   ],
    "practice": "d386.html"
   },
   {
-   "code": "D335", "name": "Introduction to Programming in Python", "status": "unknown",
-   "started": "2026-09-08",
-   "assessment": "Objective assessment: 15 coding items, 180 minutes",
-   "progress": "Pre-assessment passed 2026-09-20. Objective assessment sat 2026-10-24; result not recorded here yet.",
-   "competencies": ["Creates Basic Scripts", "Creates Control Flow", "Implements Packages, Modules, and Libraries"]
+   "code": "D385",
+   "name": "Software Security and Testing",
+   "cu": 3,
+   "status": "current",
+   "term": "Term 3 (Sep 2026 - Feb 2027)",
+   "kind": "Performance",
+   "date": "2026-09-08 to 2026-12-12",
+   "progress": "Enrolled; performance assessment not submitted yet."
   },
   {
-   "code": "D385", "name": "Software Security and Testing", "status": "unknown",
-   "assessment": "",
-   "progress": "Study session in October 2026; status not recorded here yet."
+   "code": "D278",
+   "name": "Scripting and Programming - Foundations",
+   "cu": 3,
+   "status": "done",
+   "term": "Term 3 (Sep 2026 - Feb 2027)",
+   "kind": "Objective",
+   "date": "2026-10-02"
   },
   {
-   "code": "D278", "name": "Scripting and Programming Foundations", "status": "unknown",
-   "assessment": "",
-   "progress": "zyBooks chapter notes saved; status not recorded here yet."
+   "code": "D335",
+   "name": "Introduction to Programming in Python",
+   "cu": 3,
+   "status": "done",
+   "term": "Term 3 (Sep 2026 - Feb 2027)",
+   "kind": "Objective",
+   "date": "2026-10-24",
+   "competencies": [
+    "Creates Basic Scripts",
+    "Creates Control Flow",
+    "Implements Packages, Modules, and Libraries"
+   ]
   },
   {
-   "code": "D197", "name": "Version Control", "status": "unknown",
-   "assessment": "Performance assessment (GitLab repository)",
-   "progress": "Performance assessment repository built; status not recorded here yet."
+   "code": "D479",
+   "name": "User Experience Design",
+   "cu": 3,
+   "status": "planned",
+   "term": "Term 4 (Mar - Aug 2027)",
+   "kind": "Performance",
+   "progress": "Task 1 (the Taniti island site, course code HJN1) was returned for revision in September 2026; rescheduled for Term 4."
   },
   {
-   "code": "HJN1", "name": "Web Design", "status": "unknown",
-   "assessment": "Performance assessment tasks",
-   "progress": "Task 1 (Taniti island site) drafted; status not recorded here yet."
+   "code": "D326",
+   "name": "Advanced Data Management",
+   "cu": 3,
+   "status": "planned",
+   "term": "Term 4 (Mar - Aug 2027)",
+   "kind": "Performance"
+  },
+  {
+   "code": "C949",
+   "name": "Data Structures and Algorithms I",
+   "cu": 4,
+   "status": "planned",
+   "term": "Term 4 (Mar - Aug 2027)",
+   "kind": "Objective"
+  },
+  {
+   "code": "D778",
+   "name": "Advanced Software Engineering",
+   "cu": 3,
+   "status": "planned",
+   "term": "Term 4 (Mar - Aug 2027)",
+   "kind": "Performance"
+  },
+  {
+   "code": "D336",
+   "name": "Business of IT - Applications",
+   "cu": 4,
+   "status": "planned",
+   "term": "Term 5 (Sep 2027 - Feb 2028)",
+   "kind": "Objective"
+  },
+  {
+   "code": "D286",
+   "name": "Java Fundamentals",
+   "cu": 3,
+   "status": "planned",
+   "term": "Term 5 (Sep 2027 - Feb 2028)",
+   "kind": "Objective"
+  },
+  {
+   "code": "D287",
+   "name": "Java Frameworks",
+   "cu": 3,
+   "status": "planned",
+   "term": "Term 5 (Sep 2027 - Feb 2028)",
+   "kind": "Performance"
+  },
+  {
+   "code": "D782",
+   "name": "Network Architecture and Cloud Computing",
+   "cu": 3,
+   "status": "planned",
+   "term": "Term 5 (Sep 2027 - Feb 2028)",
+   "kind": "Performance"
+  },
+  {
+   "code": "D324",
+   "name": "Business of IT - Project Management",
+   "cu": 4,
+   "status": "planned",
+   "term": "Term 5 (Sep 2027 - Feb 2028)",
+   "kind": "Objective"
+  },
+  {
+   "code": "D781",
+   "name": "Software Quality Assurance and Deployment",
+   "cu": 4,
+   "status": "planned",
+   "term": "Term 6 (Mar - Aug 2028)",
+   "kind": "Performance"
+  },
+  {
+   "code": "D288",
+   "name": "Back-End Programming",
+   "cu": 3,
+   "status": "planned",
+   "term": "Term 6 (Mar - Aug 2028)",
+   "kind": "Performance"
+  },
+  {
+   "code": "D387",
+   "name": "Advanced Java",
+   "cu": 3,
+   "status": "planned",
+   "term": "Term 6 (Mar - Aug 2028)",
+   "kind": "Performance"
+  },
+  {
+   "code": "D780",
+   "name": "Software Architecture and Design",
+   "cu": 3,
+   "status": "planned",
+   "term": "Term 6 (Mar - Aug 2028)",
+   "kind": "Performance"
+  },
+  {
+   "code": "D370",
+   "name": "IT Leadership Foundations",
+   "cu": 3,
+   "status": "planned",
+   "term": "Term 7 (Sep 2028 - Feb 2029)",
+   "kind": "Performance"
+  },
+  {
+   "code": "D308",
+   "name": "Mobile Application Development (Android)",
+   "cu": 3,
+   "status": "planned",
+   "term": "Term 7 (Sep 2028 - Feb 2029)",
+   "kind": "Performance"
+  },
+  {
+   "code": "D424",
+   "name": "Software Engineering Capstone",
+   "cu": 4,
+   "status": "planned",
+   "term": "Term 7 (Sep 2028 - Feb 2029)",
+   "kind": "Performance"
+  },
+  {
+   "code": "D322",
+   "name": "Introduction to IT",
+   "cu": 4,
+   "status": "done",
+   "term": "Term 2 (Mar - Aug 2026)",
+   "kind": "Objective",
+   "date": "2026-04-28"
+  },
+  {
+   "code": "D426",
+   "name": "Data Management - Foundations",
+   "cu": 3,
+   "status": "done",
+   "term": "Term 2 (Mar - Aug 2026)",
+   "kind": "Objective",
+   "date": "2026-06-06"
+  },
+  {
+   "code": "D427",
+   "name": "Data Management - Applications",
+   "cu": 4,
+   "status": "done",
+   "term": "Term 2 (Mar - Aug 2026)",
+   "kind": "Objective",
+   "date": "2026-06-07"
+  },
+  {
+   "code": "D197",
+   "name": "Version Control",
+   "cu": 1,
+   "status": "done",
+   "term": "Term 2 (Mar - Aug 2026)",
+   "kind": "Performance",
+   "date": "2026-08-18"
+  },
+  {
+   "code": "BNC1",
+   "name": "Organizational Behavior and Leadership",
+   "cu": 3,
+   "status": "done",
+   "term": "Term 1 (Aug 2014 - Jan 2015)",
+   "kind": "Objective",
+   "date": "2014-08-28"
+  },
+  {
+   "code": "CUV1",
+   "name": "Web Technologies",
+   "cu": 4,
+   "status": "done",
+   "term": "Term 1 (Aug 2014 - Jan 2015)",
+   "kind": "Objective",
+   "date": "2014-10-03"
+  },
+  {
+   "code": "C298",
+   "name": "Web Programming",
+   "cu": 6,
+   "status": "done",
+   "term": "Term 1 (Aug 2014 - Jan 2015)",
+   "kind": "Objective",
+   "date": "2014-11-09"
+  },
+  {
+   "code": "CRV1",
+   "name": "Networks",
+   "cu": 4,
+   "status": "done",
+   "term": "Term 1 (Aug 2014 - Jan 2015)",
+   "kind": "Objective",
+   "date": "2014-12-13"
+  },
+  {
+   "code": "CTV1",
+   "name": "Security",
+   "cu": 4,
+   "status": "done",
+   "term": "Term 1 (Aug 2014 - Jan 2015)",
+   "kind": "Objective",
+   "date": "2015-01-17"
+  },
+  {
+   "code": "ORA1",
+   "name": "Orientation",
+   "cu": 0,
+   "status": "done",
+   "term": "Term 1 (Aug 2014 - Jan 2015)",
+   "kind": "Performance",
+   "date": "2015-02-01"
   }
  ]
 }

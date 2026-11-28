@@ -80,6 +80,14 @@ for c in courses:
         page = read(c["practice"])
         m = re.search(r'data-bank="([^"]+)"', page)
         if not m: fail(c["practice"] + ": no data-bank on #app")
+    if not isinstance(c.get("cu"), int) or not c.get("term"): fail("courses.json %s: needs cu and term" % c["code"])
+deg = json.loads(read("data/courses.json")).get("degree")
+if deg:
+    done = sum(c["cu"] for c in courses if c["status"] == "done")
+    if deg["earned_cu"] != deg["transfer_cu"] + done:
+        fail("courses.json: earned_cu %d != transfer %d + passed courses %d" % (deg["earned_cu"], deg["transfer_cu"], done))
+    if sum(c["cu"] for c in courses) + deg["transfer_cu"] != deg["total_cu"]:
+        fail("courses.json: courses + transfer CU do not add up to total_cu %d" % deg["total_cu"])
 
 # Question banks
 for f in sorted(os.listdir(os.path.join(SITE, "data"))):

@@ -48,13 +48,10 @@
 </header>
 
 <main class="wrap">
+  <section class="note" id="degree"><p class="small">Loading the degree plan...</p></section>
   <section class="stack">
     <h2>Current</h2>
-    <div class="cards" id="current"><p class="small">Loading courses...</p></div>
-  </section>
-  <section class="stack">
-    <h2>Past and other courses</h2>
-    <div class="cards" id="past"></div>
+    <div class="cards" id="current"></div>
   </section>
   <section class="stack">
     <h2>Practice tests</h2>
@@ -67,10 +64,18 @@
       </a>
     </div>
   </section>
+  <section class="stack">
+    <h2>Coming up</h2>
+    <div class="stack" id="planned"></div>
+  </section>
+  <section class="stack">
+    <h2>Passed</h2>
+    <div class="stack" id="passed"></div>
+  </section>
   <section class="note">
     <strong>About this site</strong>
     <ul class="small">
-      <li>Course status comes from one data file. "Status not recorded" means it hasn't been confirmed from the WGU portal yet.</li>
+      <li>The course list is copied from the WGU degree plan into one data file; the date above says when it was last read.</li>
       <li>Practice questions are written for study from each course's competencies and public readings. Real pre-assessment and objective-assessment items are never posted here.</li>
     </ul>
   </section>

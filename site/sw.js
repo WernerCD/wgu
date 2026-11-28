@@ -7,9 +7,9 @@ var BUILD = new URL(self.location.href).searchParams.get('v') || 'dev';
 var CACHE = 'wgu-' + BUILD;
 // Everything a reader needs offline. tools/check_site.py fails the deploy if any of these files is missing.
 var PRECACHE = [
-  './', 'index.html', 'd386.html', 'changes.html', '404.html',
+  './', 'index.html', 'd386.html', 'd385.html', 'changes.html', '404.html',
   'styles.css', 'theme.js', 'version.js', 'courses.js', 'test.js',
-  'data/courses.json', 'data/d386.json', 'icon.svg', 'icon-192.png', 'manifest.webmanifest'
+  'data/courses.json', 'data/d386.json', 'data/d385.json', 'icon.svg', 'icon-192.png', 'manifest.webmanifest'
 ];
 
 self.addEventListener('install', function (e) {

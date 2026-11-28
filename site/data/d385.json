@@ -1,0 +1,3243 @@
+{
+ "code": "D385",
+ "name": "Software Security and Testing",
+ "about": "Practice questions written for study from the course competencies and public references (OWASP, Python documentation). None are WGU assessment items; the first option in each list is the key (options are shuffled on screen). D385 is passed with a performance assessment, so the timed test here is a concept check, not a copy of an exam.",
+ "exam": {
+  "items": 50,
+  "minutes": 60,
+  "label": "Concept check",
+  "note": "D385 is a performance assessment, so there is no exam to copy. The concept check draws 50 questions weighted by competency."
+ },
+ "topics": {
+  "SEC": "Secure Coding in Python",
+  "OWASP": "OWASP Top 10 and Vulnerabilities",
+  "VAL": "Input Validation",
+  "LOG": "Logging and Exception Handling",
+  "UNIT": "Unit Testing (pytest, unittest)",
+  "INT": "Integration Testing and Test Doubles",
+  "DES": "Test Design and Coverage",
+  "STAT": "Static Analysis and Debugging"
+ },
+ "competencies": {
+  "Secure Coding": [
+   "SEC",
+   "OWASP",
+   "VAL"
+  ],
+  "Error Handling and Logging": [
+   "LOG"
+  ],
+  "Software Testing": [
+   "UNIT",
+   "INT",
+   "DES"
+  ],
+  "Code Analysis and Debugging": [
+   "STAT"
+  ]
+ },
+ "blueprint": {
+  "SEC": 7,
+  "OWASP": 8,
+  "VAL": 6,
+  "LOG": 6,
+  "UNIT": 7,
+  "INT": 6,
+  "DES": 5,
+  "STAT": 5
+ },
+ "questions": [
+  {
+   "t": "SEC",
+   "q": "A script runs eval(input(\"Expression: \")) to build a calculator. What is the main security problem?",
+   "o": [
+    "Any Python code the user types runs with the script's privileges",
+    "eval() only accepts numbers, so it is safe",
+    "It slows the program but has no security impact",
+    "eval() converts input to a string, which loses data"
+   ],
+   "w": "eval() executes arbitrary expressions, so input like __import__('os').system(...) runs. Use ast.literal_eval or a real parser.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "Which standard-library function safely turns a string like \"[1, 2, 3]\" into a Python list without executing code?",
+   "o": [
+    "ast.literal_eval()",
+    "eval()",
+    "exec()",
+    "compile()"
+   ],
+   "w": "ast.literal_eval only accepts literals (numbers, strings, lists, dicts, tuples, sets, booleans, None) and rejects calls.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "Why should pickle.loads() never be used on data received from an untrusted client?",
+   "o": [
+    "Unpickling can execute arbitrary code embedded in the data",
+    "Pickle files are always larger than JSON files",
+    "Pickle cannot store dictionaries",
+    "pickle.loads() is deprecated and will crash on Python 3"
+   ],
+   "w": "A pickle can name any callable to run during loading (via __reduce__). Use JSON for untrusted data.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "Which call is the safest way to run the system command \"ls\" on a user-supplied directory name?",
+   "o": [
+    "subprocess.run([\"ls\", dirname])",
+    "os.system(\"ls \" + dirname)",
+    "subprocess.run(\"ls \" + dirname, shell=True)",
+    "subprocess.Popen(f\"ls {dirname}\", shell=True)"
+   ],
+   "w": "Passing an argument list without shell=True means the shell never parses the input, so ; or && cannot chain commands.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "A developer needs a random password-reset token. Which module should generate it?",
+   "o": [
+    "secrets",
+    "random",
+    "math",
+    "time"
+   ],
+   "w": "random is a predictable PRNG meant for simulations. secrets uses the OS's cryptographically secure source (e.g. secrets.token_urlsafe()).",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "Which approach is best for storing user passwords?",
+   "o": [
+    "A slow, salted hash such as bcrypt, scrypt, Argon2 or PBKDF2",
+    "SHA-256 of the password without a salt",
+    "AES encryption with a key stored in the source code",
+    "Base64 encoding of the password"
+   ],
+   "w": "Password hashes must be salted and deliberately slow. Fast hashes and reversible encodings make cracking easy.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "What does a salt add to a password hash?",
+   "o": [
+    "A unique random value per password, so identical passwords hash differently",
+    "A second secret that the user must type at every login",
+    "A server-wide key that lets the hash be decrypted later",
+    "A checksum that detects when the stored hash is corrupted"
+   ],
+   "w": "Salts defeat precomputed (rainbow) tables and hide users who share a password. They are stored alongside the hash.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "Where should an application's database password live?",
+   "o": [
+    "In an environment variable or secrets manager, read at run time",
+    "Hard-coded in a constant near the top of the module",
+    "In a comment so developers can find it",
+    "In the Git repository's README"
+   ],
+   "w": "Secrets in source code end up in version control history and every copy of the repo.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "A Flask app sets app.config[\"DEBUG\"] = True in production. Why is that dangerous?",
+   "o": [
+    "The interactive debugger can expose code and allow code execution",
+    "Debug mode disables HTTPS and serves every page over plain HTTP",
+    "Debug mode skips CSRF checks on forms but is otherwise harmless",
+    "Debug mode only adds extra log lines, so it slows requests down"
+   ],
+   "w": "The Werkzeug debugger shows stack traces and an interactive console. Never enable it on a reachable server.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "What does the principle of least privilege mean for an application's database account?",
+   "o": [
+    "Grant only the permissions the application actually needs",
+    "Use the database administrator account so nothing fails",
+    "Give every developer the same shared login",
+    "Turn off authentication for internal services"
+   ],
+   "w": "Limiting rights limits damage: a read-only reporting app should not be able to DROP tables.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "Which YAML loader call is safe for untrusted input in PyYAML?",
+   "o": [
+    "yaml.safe_load(data)",
+    "yaml.load(data, Loader=yaml.Loader)",
+    "yaml.unsafe_load(data)",
+    "yaml.load(data, Loader=yaml.UnsafeLoader)"
+   ],
+   "w": "safe_load builds only plain Python types. The full loaders can construct arbitrary objects.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "Why is using tempfile.mkstemp() or NamedTemporaryFile() better than building \"/tmp/\" + name yourself?",
+   "o": [
+    "They create a uniquely named file atomically with private permissions",
+    "They encrypt the file so other processes cannot read its contents",
+    "They keep the file in RAM, so nothing is ever written to disk",
+    "They delete the file the moment the script first reads it back"
+   ],
+   "w": "Predictable temp file names allow race conditions and symlink attacks.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "Which comparison should verify an HMAC signature?",
+   "o": [
+    "hmac.compare_digest(expected, received)",
+    "expected == received",
+    "expected.startswith(received)",
+    "hash(expected) == hash(received)"
+   ],
+   "w": "compare_digest runs in constant time, so response timing does not leak how many characters matched.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "An application pins its dependencies in requirements.txt and runs pip-audit in CI. What risk does this reduce?",
+   "o": [
+    "Using third-party packages with known vulnerabilities",
+    "SQL injection in queries the team writes itself",
+    "Users choosing weak or reused passwords",
+    "Error messages that reveal too much detail"
+   ],
+   "w": "Vulnerable and outdated components are an OWASP Top 10 category. Pinning plus scanning makes upgrades deliberate.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "What is \"defense in depth\"?",
+   "o": [
+    "Layering independent controls so one failure doesn't expose the system",
+    "Placing every security check in one well-tested login module",
+    "Relying on a strong perimeter firewall to stop all attacks",
+    "Keeping the source code private so attackers can't study it"
+   ],
+   "w": "Validation, parameterized queries, least privilege and monitoring each catch what another misses.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "Which statement about \"security through obscurity\" is correct?",
+   "o": [
+    "Hiding how a system works is no substitute for real controls",
+    "It is a strong control as long as the source stays private",
+    "It is OWASP's recommended first layer of protection",
+    "It means obfuscating code so that it cannot be reverse engineered"
+   ],
+   "w": "Attackers can discover hidden endpoints and algorithms. Security must hold even when the design is known.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "A function opens a file whose name comes from a URL parameter: open(\"uploads/\" + name). What attack does this allow?",
+   "o": [
+    "Path traversal",
+    "Cross-site scripting",
+    "Server-side request forgery",
+    "Session fixation"
+   ],
+   "w": "Resolve the path (os.path.realpath / pathlib.resolve) and confirm it stays inside the allowed folder, or map ids to files.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "Which code correctly confines a user-supplied file name to a base folder?",
+   "o": [
+    "Resolve the full path and check it stays inside the resolved base folder",
+    "Strip every \"../\" from the name once before opening the file",
+    "Check that the name ends in an allowed extension such as \".txt\"",
+    "Reject names longer than 255 characters, the file system limit"
+   ],
+   "w": "Single-pass string stripping is bypassed with \"....//\". Resolving and comparing paths is reliable (Path.is_relative_to in 3.9+).",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "What does the assert statement do when Python runs with the -O flag?",
+   "o": [
+    "Assertions are removed, so they must not be used for security checks",
+    "Assertions raise SecurityError instead of AssertionError",
+    "Assertions are logged instead of raised",
+    "Assertions run twice for safety"
+   ],
+   "w": "Optimized mode strips assert statements. Use an explicit if/raise for access checks and input validation.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "Why should cryptographic code use a vetted library such as cryptography rather than a home-made cipher?",
+   "o": [
+    "Home-made ciphers usually have flaws that vetted libraries already fixed",
+    "Libraries are always faster because they are written in C",
+    "Python's license forbids implementing new encryption algorithms",
+    "Custom ciphers cannot handle Unicode strings or binary data"
+   ],
+   "w": "Rolling your own crypto is a classic mistake; use well-reviewed primitives and recommended modes.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "Which hash function is no longer acceptable for security purposes such as signatures?",
+   "o": [
+    "MD5",
+    "SHA-256",
+    "SHA-3",
+    "BLAKE2"
+   ],
+   "w": "MD5 (and SHA-1) have practical collision attacks. They are fine only for non-security checksums.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "What is the difference between encoding and encryption?",
+   "o": [
+    "Encoding is reversible by anyone; encryption needs a secret key",
+    "Encoding needs a key; encryption can be reversed by anyone",
+    "Both need a key, but encoding uses a shorter one",
+    "They are interchangeable terms for scrambling data"
+   ],
+   "w": "Base64 is encoding, not protection. Anyone can decode it.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "A web app sets a session cookie. Which flags help protect it?",
+   "o": [
+    "HttpOnly, Secure and SameSite",
+    "Expires only",
+    "Path=/ only",
+    "Domain and Max-Age only"
+   ],
+   "w": "HttpOnly blocks JavaScript access, Secure sends it only over HTTPS, SameSite limits cross-site sending (CSRF).",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "Which practice keeps secrets out of a Git repository?",
+   "o": [
+    "Ignore files like .env in .gitignore and load values from the environment",
+    "Commit secrets to a separate private branch that is never merged",
+    "Base64-encode secrets before committing them to the repository",
+    "Keep secrets only in test files, which are not shipped to users"
+   ],
+   "w": "Anything committed stays in history. Ignore secret files and scan commits (e.g. with a secret scanner).",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "A secret key was accidentally pushed to a public repository. What is the right first step?",
+   "o": [
+    "Revoke or rotate the key, then remove it from the code",
+    "Delete the file in the next commit and do nothing else",
+    "Make the repository private and keep the key",
+    "Rename the variable that holds the key"
+   ],
+   "w": "Assume a pushed key is compromised; history and forks keep it. Rotation is what actually closes the hole.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "What is \"fail securely\" (fail closed)?",
+   "o": [
+    "On an error, the system denies access instead of allowing it",
+    "On an error, the system restarts the request with logging off",
+    "On an error, the system hides the message and carries on",
+    "On an error, the system falls back to the default admin role"
+   ],
+   "w": "An exception during an authorization check should result in \"access denied\", never \"access granted\".",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "Which Python feature can help prevent mixing up trusted and untrusted values in code?",
+   "o": [
+    "Type hints checked by mypy, with a distinct type for raw input",
+    "Global variables that every module can read and update",
+    "Wildcard imports so that every module shares the same names",
+    "Long docstrings that explain which values are trusted"
+   ],
+   "w": "Distinct types (e.g. NewType for sanitized strings) let static checks catch an unvalidated value reaching a sink.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "What is the attack surface of an application?",
+   "o": [
+    "Every point where an attacker can send input or extract data",
+    "The total number of lines of code in the application",
+    "The set of servers listed in the deployment diagram",
+    "The list of developers who can commit to the repository"
+   ],
+   "w": "Reducing attack surface means removing unused endpoints, ports, features and dependencies.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "Why should a web form use HTTPS (TLS)?",
+   "o": [
+    "It encrypts traffic so data can't be read or changed in transit",
+    "It validates every form field before the server receives it",
+    "It stops SQL injection because queries are encrypted",
+    "It hides the server's IP address from the browser"
+   ],
+   "w": "TLS protects confidentiality and integrity on the wire; it does not fix application bugs.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "What does the CIA triad stand for in information security?",
+   "o": [
+    "Confidentiality, Integrity, Availability",
+    "Control, Inspection, Authentication",
+    "Cryptography, Identity, Access",
+    "Compliance, Insurance, Auditing"
+   ],
+   "w": "The three goals of security: only authorized access, data unchanged, and service available.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "Which choice is a secure default for a new user account's permissions?",
+   "o": [
+    "The minimum role, with more rights granted explicitly",
+    "Administrator, with rights removed later if not needed",
+    "The same role as the most recently created user",
+    "A temporary full-access role that expires after a week"
+   ],
+   "w": "Secure defaults (deny by default) avoid forgotten over-privileged accounts.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "A Python web app uses requests.get(url) where url comes from the user. What vulnerability might this create?",
+   "o": [
+    "Server-side request forgery (SSRF)",
+    "Cross-site scripting (XSS)",
+    "Cross-site request forgery (CSRF)",
+    "Insecure deserialization"
+   ],
+   "w": "The server could be made to call internal addresses such as 169.254.169.254 or localhost admin pages. Allow-list destinations.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "What does code review add to secure development?",
+   "o": [
+    "A second person can catch flaws and unsafe patterns before release",
+    "It replaces the need for automated testing and scanning",
+    "It guarantees the merged code contains no security bugs",
+    "It is only useful for checking style and naming"
+   ],
+   "w": "Peer review and tools together find issues earlier, when fixing them is cheap.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "In the secure software development life cycle, when should security requirements be considered?",
+   "o": [
+    "From the start, during requirements and design",
+    "After the first release, once users report problems",
+    "During penetration testing just before go-live",
+    "Only after a security incident has occurred"
+   ],
+   "w": "Shifting security left (threat modeling, secure design) is far cheaper than retrofitting it.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "What is the OWASP Top 10?",
+   "o": [
+    "An awareness list of the most critical web application security risks",
+    "A certification every public website must pass each year",
+    "A ranking of the ten most secure web frameworks",
+    "A checklist of ten Python security libraries to install"
+   ],
+   "w": "Published by the Open Worldwide Application Security Project; the 2021 edition starts with Broken Access Control.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "Which category is ranked first (A01) in the OWASP Top 10 2021?",
+   "o": [
+    "Broken Access Control",
+    "Injection",
+    "Cross-Site Scripting",
+    "Security Logging and Monitoring Failures"
+   ],
+   "w": "Broken Access Control moved up to A01 in 2021; Injection (which now includes XSS) is A03.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "cursor.execute(\"SELECT * FROM users WHERE name = '\" + name + \"'\") is vulnerable to what?",
+   "o": [
+    "SQL injection",
+    "Cross-site request forgery",
+    "Path traversal",
+    "Session fixation"
+   ],
+   "w": "Input like ' OR '1'='1 changes the query's logic. Concatenating input into SQL is the root cause.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "Which sqlite3 call safely passes a user value into a query?",
+   "o": [
+    "cursor.execute(\"SELECT * FROM users WHERE name = ?\", (name,))",
+    "cursor.execute(\"SELECT * FROM users WHERE name = '%s'\" % name)",
+    "cursor.execute(f\"SELECT * FROM users WHERE name = '{name}'\")",
+    "cursor.execute(\"SELECT * FROM users WHERE name = '\" + name.strip() + \"'\")"
+   ],
+   "w": "Parameterized queries send the value separately from the SQL text, so it can never become code.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "An attacker enters admin'-- as a username. What does the -- do in a vulnerable SQL query?",
+   "o": [
+    "It starts a comment, so the rest of the query is ignored",
+    "It decrements the user id so the previous account is returned",
+    "It ends the statement so a second query can run",
+    "It escapes the quote so the username is treated as text"
+   ],
+   "w": "Commenting out the remainder of a WHERE clause is a classic login bypass.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "What is cross-site scripting (XSS)?",
+   "o": [
+    "Injecting script into a page so it runs in other users' browsers",
+    "Running SQL commands through a form",
+    "Forcing a user's browser to send an unwanted request",
+    "Reading files outside the web root"
+   ],
+   "w": "XSS lets the attacker act as the victim in the browser: steal session data, change the page, send requests.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "Which XSS type stores the malicious script on the server, for example in a comment, so every visitor runs it?",
+   "o": [
+    "Stored (persistent) XSS",
+    "Reflected XSS",
+    "DOM-based XSS",
+    "Blind SQL injection"
+   ],
+   "w": "Reflected XSS comes back in the immediate response; DOM-based happens entirely in client-side script.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "What is the primary defense against XSS when inserting user data into HTML?",
+   "o": [
+    "Context-aware output encoding, as Jinja2 autoescaping does",
+    "Storing user input in a separate database table",
+    "Accepting form data only through POST requests",
+    "Adding a CAPTCHA to every form that takes text"
+   ],
+   "w": "Escaping turns < into &lt; so the browser shows the text instead of running it. Templates should autoescape.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "In Jinja2, what does the |safe filter do?",
+   "o": [
+    "Marks the value as trusted so it is NOT escaped",
+    "Escapes the value twice",
+    "Removes all HTML tags",
+    "Validates that the value is an email address"
+   ],
+   "w": "Applying |safe to user input disables autoescaping and reopens XSS.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "Which HTTP response header can restrict which scripts a page is allowed to run?",
+   "o": [
+    "Content-Security-Policy",
+    "Strict-Transport-Security",
+    "X-Content-Type-Options",
+    "Access-Control-Allow-Origin"
+   ],
+   "w": "A CSP such as script-src 'self' blocks inline and third-party scripts, limiting XSS damage.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "What is cross-site request forgery (CSRF)?",
+   "o": [
+    "Making a logged-in user's browser send a request they didn't intend",
+    "Injecting script into a page so it runs in other users' browsers",
+    "Sending a server-side request to an internal address",
+    "Replaying a captured session cookie from another machine"
+   ],
+   "w": "The browser attaches the victim's cookies automatically. Anti-CSRF tokens and SameSite cookies defend against it.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "How does an anti-CSRF token stop a forged form post?",
+   "o": [
+    "It requires a per-session secret the attacker's page cannot read",
+    "It encrypts the form so the attacker cannot see the fields",
+    "It blocks all POST requests that come from another browser tab",
+    "It forces the user to log in again before every submit"
+   ],
+   "w": "Flask-WTF and Django add a hidden token to forms and reject posts without the matching value.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "A user changes the URL from /invoice/1001 to /invoice/1002 and sees another customer's invoice. What is this?",
+   "o": [
+    "Broken access control (an insecure direct object reference)",
+    "Cross-site scripting through the invoice number",
+    "SQL injection through the invoice number",
+    "Security misconfiguration of the web server"
+   ],
+   "w": "The server must check that the logged-in user owns the record, not just that the id exists.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "Where must authorization checks be enforced?",
+   "o": [
+    "On the server for every request",
+    "Only by hiding buttons in the user interface",
+    "Only in client-side JavaScript",
+    "Only on the login page"
+   ],
+   "w": "Hidden links are not access control; attackers call endpoints directly.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "Which practice best defends against credential stuffing and brute-force logins?",
+   "o": [
+    "Rate limiting or lockout plus multi-factor authentication",
+    "Showing whether the username or the password was wrong",
+    "Allowing unlimited login attempts",
+    "Storing passwords in plain text for faster checks"
+   ],
+   "w": "Credential stuffing replays leaked passwords; MFA and throttling make them useless.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "Why should a login failure say \"Invalid username or password\" rather than \"Password incorrect\"?",
+   "o": [
+    "It avoids revealing which usernames exist",
+    "It keeps the message short on mobile screens",
+    "It prevents the password from being logged",
+    "It is required so the form passes HTML validation"
+   ],
+   "w": "Distinct messages let attackers build a list of valid accounts to target.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "Which OWASP 2021 category covers storing sensitive data without encryption or using weak algorithms?",
+   "o": [
+    "Cryptographic Failures",
+    "Injection",
+    "Insecure Design",
+    "Server-Side Request Forgery"
+   ],
+   "w": "Formerly \"Sensitive Data Exposure\": plain-text data, weak hashes, missing TLS, hard-coded keys.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "Default admin credentials, verbose error pages and unneeded services left enabled belong to which category?",
+   "o": [
+    "Security Misconfiguration",
+    "Broken Access Control",
+    "Identification and Authentication Failures",
+    "Software and Data Integrity Failures"
+   ],
+   "w": "Hardening means removing defaults, disabling debug output and closing unused features.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "Using a library version with a published CVE falls under which OWASP 2021 category?",
+   "o": [
+    "Vulnerable and Outdated Components",
+    "Insecure Design",
+    "Injection",
+    "Cryptographic Failures"
+   ],
+   "w": "Know your dependencies and patch them; tools such as pip-audit or Dependabot help.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "Session IDs that never expire and are not rotated after login fall under which category?",
+   "o": [
+    "Identification and Authentication Failures",
+    "Server-Side Request Forgery",
+    "Security Logging and Monitoring Failures",
+    "Vulnerable and Outdated Components"
+   ],
+   "w": "Rotate the session id at login (prevents session fixation) and expire idle sessions.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "Which category covers loading an update or plugin without verifying its signature, or insecure deserialization?",
+   "o": [
+    "Software and Data Integrity Failures",
+    "Cryptographic Failures",
+    "Broken Access Control",
+    "Injection"
+   ],
+   "w": "Integrity failures trust code or data that may have been tampered with in the pipeline.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "An app records nothing when someone fails to log in 500 times. Which OWASP category is this?",
+   "o": [
+    "Security Logging and Monitoring Failures",
+    "Insecure Design",
+    "Security Misconfiguration",
+    "Cryptographic Failures"
+   ],
+   "w": "Without logs and alerts, attacks go unnoticed and incidents can't be investigated.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "What does \"Insecure Design\" (A04:2021) refer to?",
+   "o": [
+    "Flaws in the design itself, such as missing threat modeling",
+    "A typo or off-by-one error in a single line of code",
+    "A library version with a published vulnerability",
+    "A server left with default settings and debug pages"
+   ],
+   "w": "A perfect implementation of a flawed design is still insecure; it is fixed with threat modeling and secure patterns.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "Which input is a typical OS command injection payload?",
+   "o": [
+    "file.txt; rm -rf /",
+    "<script>alert(1)</script>",
+    "' OR '1'='1",
+    "../../etc/passwd"
+   ],
+   "w": "The semicolon ends the intended command and starts another when input reaches a shell.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "Which payload is a classic test for reflected XSS?",
+   "o": [
+    "<script>alert(1)</script>",
+    "' OR 1=1 --",
+    "; cat /etc/passwd",
+    "%00"
+   ],
+   "w": "If the alert runs, the page reflects input into HTML without encoding.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "What is clickjacking?",
+   "o": [
+    "Tricking a user into clicking something inside an invisible frame",
+    "Redirecting a user to a look-alike site through a link",
+    "Running script in the page through a crafted URL",
+    "Capturing clicks with a keylogger installed on the PC"
+   ],
+   "w": "Defend with X-Frame-Options: DENY or CSP frame-ancestors so the site cannot be framed.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "An ORM such as SQLAlchemy is used with session.query(User).filter(User.name == name). Is this injection-safe?",
+   "o": [
+    "Yes, the ORM parameterizes the value",
+    "No, ORMs always concatenate strings",
+    "Only if the name is upper case",
+    "Only on SQLite"
+   ],
+   "w": "ORM query builders bind parameters. Raw text() SQL built with f-strings is still unsafe.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "What is a CVE?",
+   "o": [
+    "A public identifier for one specific known vulnerability",
+    "A category of weakness such as \"improper input validation\"",
+    "A severity score from 0 to 10 for a vulnerability",
+    "A vendor's private bug-tracker ticket number"
+   ],
+   "w": "Common Vulnerabilities and Exposures IDs (e.g. CVE-2021-44228) let tools and advisories refer to the same flaw.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "What does CWE describe?",
+   "o": [
+    "Categories of software weaknesses, such as CWE-89 SQL injection",
+    "Specific vulnerable versions of named products",
+    "Severity scores calculated for each vulnerability",
+    "Patches released by vendors for known flaws"
+   ],
+   "w": "CWE is the weakness type; CVE is a particular instance in a particular product.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "What is the purpose of threat modeling, for example with STRIDE?",
+   "o": [
+    "Identify what could go wrong in a design and plan mitigations",
+    "Measure how much of the code the test suite executes",
+    "Find known vulnerabilities in third-party packages",
+    "Rank bugs by how many users reported them"
+   ],
+   "w": "STRIDE: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "In STRIDE, a user denying they performed an action because nothing proves it is which threat?",
+   "o": [
+    "Repudiation",
+    "Spoofing",
+    "Tampering",
+    "Elevation of privilege"
+   ],
+   "w": "Audit logs with user identity and time provide non-repudiation.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "Which control best mitigates SSRF?",
+   "o": [
+    "Allow-list the hosts and schemes the server may fetch",
+    "Escape HTML in the response returned to the user",
+    "Require an anti-CSRF token on the form",
+    "Hash the URL before passing it to the request"
+   ],
+   "w": "Block internal ranges and metadata endpoints, and only fetch from known destinations.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "Which statement about blacklisting dangerous characters to stop SQL injection is true?",
+   "o": [
+    "It is unreliable; parameterized queries are the correct fix",
+    "It is the recommended primary defense",
+    "It works as long as you remove single quotes",
+    "It is required by SQLite"
+   ],
+   "w": "Attackers bypass blacklists with encodings and alternate syntax. Separate code from data instead.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "Which validation strategy is generally stronger?",
+   "o": [
+    "Allow-listing: accept only input that matches what is expected",
+    "Deny-listing: reject input that contains known bad characters",
+    "Accepting everything and fixing problems later",
+    "Validating only on the client side"
+   ],
+   "w": "Allow-lists define the good set, so new attack strings are rejected by default.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "Why is client-side (JavaScript) validation not enough?",
+   "o": [
+    "An attacker can skip the browser and send requests directly",
+    "Browsers often disable JavaScript for form fields",
+    "Client-side checks are slower than server-side checks",
+    "Client-side validation only works for text fields"
+   ],
+   "w": "Client checks are for user convenience. The server must validate everything it receives.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "A form asks for an age. Which check is most complete?",
+   "o": [
+    "int() inside try/except, then check 0 <= age <= 130",
+    "Check that the string is not empty, then store it",
+    "Check that len(age) is less than 4 characters",
+    "Call age.strip() and compare it with an empty string"
+   ],
+   "w": "Validate type, then range. int() raises ValueError for non-numbers, which must be handled.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "What does re.fullmatch(r\"[A-Za-z0-9_]{3,20}\", username) ensure?",
+   "o": [
+    "The whole username is 3-20 letters, digits or underscores",
+    "The username contains at least one letter somewhere",
+    "The username starts with 3 digits",
+    "The username has no more than 3 characters"
+   ],
+   "w": "fullmatch anchors both ends. re.match anchors only the start, and re.search anchors neither.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "Why is re.match(r\"\\d+\", value) a weak check that value is a number?",
+   "o": [
+    "It anchors only the start, so \"123abc\" also matches",
+    "It matches only a single digit, so \"12\" fails",
+    "It raises an error when the value contains letters",
+    "It also matches negative numbers such as \"-5\""
+   ],
+   "w": "Use re.fullmatch or add $ (better \\Z) at the end.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "What is canonicalization in input validation?",
+   "o": [
+    "Converting input to a standard form before validating it",
+    "Encrypting input before it is stored in the database",
+    "Rejecting any input that contains non-ASCII characters",
+    "Sorting input fields into a fixed order before saving"
+   ],
+   "w": "Validate after decoding, or \"%2e%2e%2f\" slips past a check for \"../\".",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "Where should input validation happen in a layered application?",
+   "o": [
+    "At the trust boundary, as soon as untrusted data enters",
+    "Only in the database layer, through column constraints",
+    "Only just before the data is displayed to a user",
+    "Only in the unit tests that cover each input field"
+   ],
+   "w": "Validate early at every boundary: requests, files, environment, external APIs.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "Which statement about validation vs. output encoding is correct?",
+   "o": [
+    "Both: validation checks input, encoding makes output safe",
+    "Validation alone, since valid input is always safe to output",
+    "Encoding alone, since encoded output never needs validation",
+    "Neither, if parameterized queries are used everywhere"
+   ],
+   "w": "A valid name like O'Brien still needs escaping when placed in SQL, HTML or a shell.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "An upload feature should accept only PNG images. Which check is best?",
+   "o": [
+    "Allow-list the extension, check the magic bytes and limit the size",
+    "Trust the Content-Type header that the browser sends",
+    "Check that the file name contains \"png\" anywhere in it",
+    "Accept any file and rename it to a random name ending in .png"
+   ],
+   "w": "Headers and names are attacker-controlled. Combine several checks and store uploads outside the web root.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "What does a maximum length check protect against?",
+   "o": [
+    "Resource exhaustion from oversized payloads",
+    "SQL injection, as long as quotes are also escaped",
+    "Stored XSS in fields shorter than the limit",
+    "Brute-force guessing of user passwords"
+   ],
+   "w": "Size limits are one layer; they do not replace parameterization or encoding.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "Which is the best way to validate an email address field in most applications?",
+   "o": [
+    "A reasonable pattern check plus a confirmation email to the address",
+    "A 500-character regular expression that covers every RFC edge case",
+    "Checking only that it contains \"@\"",
+    "No validation at all"
+   ],
+   "w": "Real-world email syntax is complex; proving the user can receive mail is the meaningful check.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "What should happen when input fails validation?",
+   "o": [
+    "Reject it with a clear, non-revealing error and do not process it",
+    "Silently change it to something valid and continue",
+    "Crash the application",
+    "Log the user in as a guest"
+   ],
+   "w": "Fixing input silently can hide attacks and corrupt data. Reject and tell the user what is expected.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "A program uses int(request.args[\"qty\"]) without handling errors. What happens when qty = \"ten\"?",
+   "o": [
+    "A ValueError is raised, likely causing a 500 error",
+    "qty becomes 10, because int() parses number words",
+    "qty becomes 0, because the conversion fails quietly",
+    "A TypeError is raised, because \"ten\" is a string"
+   ],
+   "w": "Catch ValueError (and TypeError) and return a 400 Bad Request instead.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "Which Python type annotation-based library is often used to validate structured input data?",
+   "o": [
+    "pydantic",
+    "pdb",
+    "pickle",
+    "turtle"
+   ],
+   "w": "pydantic models check types and constraints and raise ValidationError with details.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "What is a \"trust boundary\"?",
+   "o": [
+    "Where data passes from a less trusted to a more trusted part",
+    "The point where a user's session expires and must renew",
+    "The maximum size a request can be before it is rejected",
+    "The firewall rule that separates two network zones"
+   ],
+   "w": "User input, files, network messages and third-party APIs all cross trust boundaries.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "Which input should be treated as untrusted?",
+   "o": [
+    "Headers, cookies, query strings, form fields and uploaded files",
+    "Only form fields that the user types into directly",
+    "Only requests from users who are not logged in",
+    "Only data longer than the field's maximum length"
+   ],
+   "w": "Every part of a request can be forged, including headers like User-Agent and Referer.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "What does normalizing Unicode (unicodedata.normalize(\"NFKC\", s)) help prevent?",
+   "o": [
+    "Look-alike characters slipping past validation checks",
+    "SQL syntax errors caused by multi-byte characters",
+    "Memory leaks when strings are concatenated in loops",
+    "Slow regular expressions on very long input strings"
+   ],
+   "w": "Different code points can render the same; normalize before comparing or validating.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "What is ReDoS?",
+   "o": [
+    "Denial of service from catastrophic regex backtracking",
+    "A regex that is vulnerable to SQL injection",
+    "Running out of memory while compiling a regex",
+    "A regex that accidentally matches script tags"
+   ],
+   "w": "Patterns like (a+)+$ can take exponential time on crafted input. Keep patterns simple and limit input length.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "A function receives a sort column name from the user to build ORDER BY. Placeholders cannot be used for column names. What is the safe approach?",
+   "o": [
+    "Map the input to an allow-list of known column names",
+    "Escape single quotes in the input before inserting it",
+    "Wrap the input in double quotes as an identifier",
+    "Convert the input to lower case before using it"
+   ],
+   "w": "Identifiers cannot be parameterized, so only values from a fixed set may reach the SQL text.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "Which check prevents a negative quantity from creating a credit in a shopping cart?",
+   "o": [
+    "Server-side validation that quantity is at least 1",
+    "Hiding the minus key with JavaScript on the form",
+    "Using an HTML number input with min=\"1\"",
+    "Rounding the quantity to the nearest whole number"
+   ],
+   "w": "Business-rule validation belongs on the server; HTML attributes are easily bypassed.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "Why is it risky to use isinstance checks alone on JSON input?",
+   "o": [
+    "JSON values also need range, length and format checks",
+    "isinstance does not work on values loaded from JSON",
+    "JSON from a trusted client never needs checking",
+    "isinstance converts the value to the expected type"
+   ],
+   "w": "A string of 10 MB or an integer of -1 is still the right type.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "Which is an example of semantic (business-rule) validation?",
+   "o": [
+    "A check-out date must be after the check-in date",
+    "A date field must match the YYYY-MM-DD format",
+    "A required field must not be left empty",
+    "A name field must contain only letters"
+   ],
+   "w": "Syntactic validation checks form; semantic validation checks meaning in context.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "Where should the server get the price of an item during checkout?",
+   "o": [
+    "From its own database, ignoring any price the client sends",
+    "From a hidden form field set when the page loads",
+    "From the query string of the checkout URL",
+    "From a signed cookie set by client-side JavaScript"
+   ],
+   "w": "Never trust client-supplied values for things the client should not control.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "What does html.escape(\"<b>Hi</b>\") return in Python?",
+   "o": [
+    "\"&lt;b&gt;Hi&lt;/b&gt;\"",
+    "\"<b>Hi</b>\"",
+    "\"Hi\"",
+    "\"%3Cb%3EHi%3C%2Fb%3E\""
+   ],
+   "w": "html.escape converts &, <, > (and quotes by default) into entities. URL encoding is urllib.parse.quote.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "Which function URL-encodes a value for safe use in a query string?",
+   "o": [
+    "urllib.parse.quote()",
+    "html.escape()",
+    "str.encode()",
+    "json.dumps()"
+   ],
+   "w": "Each output context (HTML, URL, SQL, shell, JSON) has its own encoding.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "Which shell-quoting helper makes a single argument safe if a shell must be used?",
+   "o": [
+    "shlex.quote()",
+    "str.strip()",
+    "repr()",
+    "os.path.join()"
+   ],
+   "w": "shlex.quote wraps the value so the shell treats it as one literal argument. An argument list without a shell is still better.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "A JSON API should reject unknown fields. Why?",
+   "o": [
+    "Unexpected fields can enable mass assignment, e.g. is_admin",
+    "Unknown fields make the JSON document invalid",
+    "Extra keys use memory and slow down the parser",
+    "Unknown fields break the API's response format"
+   ],
+   "w": "Bind only the allowed fields to the model instead of copying the whole request body.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "What is mass assignment?",
+   "o": [
+    "Binding every request field to an object, so users set fields they shouldn't",
+    "Assigning several variables in one line with tuple unpacking",
+    "Updating many database rows in a single UPDATE statement",
+    "Copying one object's fields into another with a loop"
+   ],
+   "w": "Use explicit allow-lists (schemas, DTOs) for which fields a request may change.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "An app validates a file path, then opens it later after another process could change it. What is this flaw?",
+   "o": [
+    "A time-of-check to time-of-use (TOCTOU) race",
+    "A regular-expression denial of service (ReDoS)",
+    "A path traversal through a symbolic link name",
+    "A buffer overflow in the file system driver"
+   ],
+   "w": "Check and use atomically, e.g. open the file then inspect the open handle.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "What is the main reason to validate data coming from your own database or a trusted API?",
+   "o": [
+    "Data can be corrupted or poisoned upstream (defense in depth)",
+    "Databases reject invalid data, so it is never needed",
+    "It is only needed for data older than one year",
+    "Validating stored data speeds up later queries"
+   ],
+   "w": "Stored XSS is exactly untrusted data that came back out of your own database.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "Which logging level is the default threshold of the root logger in Python's logging module?",
+   "o": [
+    "WARNING",
+    "DEBUG",
+    "INFO",
+    "ERROR"
+   ],
+   "w": "Unless configured, DEBUG and INFO messages are dropped and WARNING and above are shown.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "Order the standard logging levels from least to most severe.",
+   "o": [
+    "DEBUG, INFO, WARNING, ERROR, CRITICAL",
+    "INFO, DEBUG, WARNING, CRITICAL, ERROR",
+    "DEBUG, WARNING, INFO, ERROR, CRITICAL",
+    "CRITICAL, ERROR, WARNING, INFO, DEBUG"
+   ],
+   "w": "Numeric values 10, 20, 30, 40, 50.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "Which call logs an error message together with the current exception's traceback?",
+   "o": [
+    "logger.exception(\"Payment failed\") inside the except block",
+    "logger.error(\"Payment failed\") after the try statement",
+    "logger.debug(\"Payment failed\", trace=True)",
+    "print(traceback) followed by logger.info(\"Payment failed\")"
+   ],
+   "w": "logger.exception logs at ERROR level and adds exc_info automatically.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "Which information must never be written to application logs?",
+   "o": [
+    "Passwords, card numbers, session tokens and API keys",
+    "Timestamps and the server name for each event",
+    "Event types such as \"login failed\" or \"access denied\"",
+    "The id of the account that performed the action"
+   ],
+   "w": "Logs are copied, shipped and read by many people. Mask or omit secrets and sensitive personal data.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "What is log injection?",
+   "o": [
+    "Forging log entries by writing unsanitized input such as newlines",
+    "Inserting log records directly into the database tables",
+    "Filling the disk by sending requests that create logs",
+    "Reading other users' data through the log viewer"
+   ],
+   "w": "Strip or encode CR/LF and control characters from user values before logging.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "Which security events should an application log?",
+   "o": [
+    "Logins, access denials, validation failures and privilege changes",
+    "Only completed purchases and other business events",
+    "Only DEBUG messages, since they contain the most detail",
+    "Only server start and stop, to keep logs small"
+   ],
+   "w": "These events reveal attacks in progress and are needed for investigations.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "What is the recommended way to get a logger in a module?",
+   "o": [
+    "logger = logging.getLogger(__name__)",
+    "logger = logging.Logger()",
+    "logger = print",
+    "logger = logging.root.debug"
+   ],
+   "w": "Named loggers form a hierarchy that can be configured per package.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "What does logging.basicConfig(level=logging.INFO, filename=\"app.log\") do?",
+   "o": [
+    "Sends INFO and above from the root logger to app.log",
+    "Sends only INFO messages, not warnings, to app.log",
+    "Sends everything, including DEBUG, to app.log",
+    "Prints INFO to the console and errors to app.log"
+   ],
+   "w": "basicConfig is a one-time quick setup; it does nothing if handlers are already configured.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "In Python logging, what is a handler?",
+   "o": [
+    "An object that delivers log records to a destination",
+    "An object that decides how each log line is formatted",
+    "A function that turns exceptions into log records",
+    "A setting that chooses the minimum level to record"
+   ],
+   "w": "Loggers create records; handlers deliver them; formatters shape them; filters choose them.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "Which handler rotates the log file when it reaches a size limit?",
+   "o": [
+    "logging.handlers.RotatingFileHandler",
+    "logging.StreamHandler",
+    "logging.NullHandler",
+    "logging.Formatter"
+   ],
+   "w": "TimedRotatingFileHandler rotates by time instead.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "Why is a bare \"except:\" (or \"except Exception: pass\") a bad practice?",
+   "o": [
+    "It hides real errors, so failures become silent",
+    "It catches only syntax errors raised at import time",
+    "It slows the program, since every exception is caught",
+    "It is a syntax error in Python 3 and will not run"
+   ],
+   "w": "Catch specific exceptions you can handle, and log the rest.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "Which exception should a function raise when a caller passes an argument with the right type but an invalid value?",
+   "o": [
+    "ValueError",
+    "TypeError",
+    "KeyError",
+    "ImportError"
+   ],
+   "w": "TypeError is for the wrong type; ValueError for an acceptable type with a bad value.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "What runs in a try/except/else/finally statement when no exception occurs?",
+   "o": [
+    "try, then else, then finally",
+    "try, then except, then finally",
+    "try, then finally only",
+    "except, then else"
+   ],
+   "w": "else runs only if try raised nothing; finally always runs.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "What is the main purpose of a finally block?",
+   "o": [
+    "Clean-up code that runs whether or not an exception occurred",
+    "Code that runs only when the except block handled an error",
+    "Code that runs only when the try block raised nothing",
+    "Code that retries the try block once after an error"
+   ],
+   "w": "Closing files and releasing locks are typical; a with statement often does this for you.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "Which statement re-raises the exception currently being handled, keeping its traceback?",
+   "o": [
+    "raise",
+    "raise Exception()",
+    "return",
+    "pass"
+   ],
+   "w": "A bare raise inside except re-raises the same exception.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "What does \"raise DataError('bad record') from err\" do?",
+   "o": [
+    "Raises a new exception with err recorded as its cause",
+    "Raises err again with the new message added to it",
+    "Logs err and then raises DataError without a traceback",
+    "Replaces err and discards the original traceback"
+   ],
+   "w": "Exception chaining keeps the original error in __cause__ for debugging.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "What should a production web app show the user when an unexpected exception occurs?",
+   "o": [
+    "A generic error page, with the details in the server log",
+    "The full stack trace, so the user can report it",
+    "The exception message and the line number it came from",
+    "A redirect to the home page with no message at all"
+   ],
+   "w": "Detailed errors help attackers. Log details server-side with a reference id.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "How do you define a custom exception in Python?",
+   "o": [
+    "class ValidationError(Exception): pass",
+    "def ValidationError(): raise",
+    "ValidationError = Error()",
+    "exception ValidationError"
+   ],
+   "w": "Subclass Exception (or a more specific built-in) so callers can catch it by type.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "Which with statement guarantees a file is closed even if an exception occurs?",
+   "o": [
+    "with open(\"data.txt\") as f:",
+    "f = open(\"data.txt\")",
+    "open(\"data.txt\").close()",
+    "try: open(\"data.txt\")"
+   ],
+   "w": "Context managers call __exit__ on the way out, exception or not.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "Why include a correlation or request id in log entries?",
+   "o": [
+    "It ties together every log line for one request",
+    "It encrypts log lines so only admins can read them",
+    "It lets the logger drop duplicate messages",
+    "It is needed for log rotation to work"
+   ],
+   "w": "Tracing one request through many components makes investigation possible.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "Which practice protects log integrity for security investigations?",
+   "o": [
+    "Shipping logs to a separate, append-only store with limited access",
+    "Letting the application rotate and delete its own logs",
+    "Keeping logs in memory so that attackers can't read them",
+    "Storing logs in the web root so admins can browse them"
+   ],
+   "w": "Attackers who gain access try to erase their tracks; off-box logs survive.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "Which logging call is better practice and why?",
+   "o": [
+    "logger.info(\"User %s logged in\", user) because formatting is deferred until needed",
+    "logger.info(\"User \" + user + \" logged in\") because it is faster",
+    "print(\"User\", user) because it is shorter",
+    "logger.info(f\"User {user}\") because it skips formatting"
+   ],
+   "w": "%-style arguments are only formatted if the record is emitted and keep the message template constant.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "What is the problem with catching an exception and only calling print(e)?",
+   "o": [
+    "No log entry or traceback is kept, and the program may continue broken",
+    "print() cannot display exception objects, only strings",
+    "It raises a SyntaxError when the exception has no message",
+    "It sends the error to stderr, which crashes the process"
+   ],
+   "w": "Use logging with the traceback, and decide whether to recover or re-raise.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "What does EAFP mean in Python style?",
+   "o": [
+    "Try the operation and handle the exception if it fails",
+    "Check every condition before attempting an operation",
+    "Catch all exceptions and continue without logging",
+    "Raise exceptions instead of returning error codes"
+   ],
+   "w": "e.g. try: value = d[key] except KeyError: ... rather than checking first (LBYL).",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "An exception is raised in a function with no try block. What happens?",
+   "o": [
+    "It propagates up the call stack until caught, or the program ends",
+    "It is ignored and the function returns None",
+    "Python retries the function once before stopping",
+    "It is converted to a warning and execution continues"
+   ],
+   "w": "Uncaught exceptions print a traceback and stop the program.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "Which exception is raised when a dictionary key does not exist?",
+   "o": [
+    "KeyError",
+    "IndexError",
+    "ValueError",
+    "AttributeError"
+   ],
+   "w": "IndexError is for sequences; AttributeError for missing attributes.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "Which logging feature sets the format of each line, such as \"%(asctime)s %(levelname)s %(message)s\"?",
+   "o": [
+    "A Formatter attached to a handler",
+    "A Filter",
+    "The logger's name",
+    "logging.disable()"
+   ],
+   "w": "Formatters render records; common fields are asctime, levelname, name and message.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "How does the warnings module differ from logging?",
+   "o": [
+    "warnings is for developers about risky usage; logging records runtime events",
+    "warnings writes to a file, while logging writes only to the console",
+    "logging cannot record warnings, so both are always needed",
+    "They are identical; warnings is an older name for logging"
+   ],
+   "w": "warnings.warn(..., DeprecationWarning) is aimed at code authors, not operators.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "Why is it important to log both successful and failed logins?",
+   "o": [
+    "Many failures then a success can reveal a compromised account",
+    "Successful logins must be logged, but failures add only noise",
+    "Failed logins must be logged, but successes are private",
+    "Logging logins is only needed for administrator accounts"
+   ],
+   "w": "Monitoring needs the full picture to detect brute force and credential stuffing.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "A function catches ZeroDivisionError and returns 0 silently. What is the testing risk?",
+   "o": [
+    "Errors are hidden, so bad results pass unnoticed",
+    "The tests run more slowly because of the handler",
+    "pytest cannot import functions that catch exceptions",
+    "The coverage report counts the except block as untested"
+   ],
+   "w": "Swallowing exceptions masks bugs; test that invalid input raises, and decide the real requirement.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "What is a unit test?",
+   "o": [
+    "A test of one small piece of code, such as a function, in isolation",
+    "A test of the whole system through its user interface",
+    "A load test with many users",
+    "A manual review of the requirements"
+   ],
+   "w": "Unit tests are fast and pinpoint failures; dependencies are usually replaced with test doubles.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "How does pytest find test functions by default?",
+   "o": [
+    "Files test_*.py or *_test.py, functions whose names start with test",
+    "Any function anywhere in the project that contains an assert",
+    "Only functions decorated with @pytest.test",
+    "Only classes that inherit from unittest.TestCase"
+   ],
+   "w": "pytest also collects Test* classes (without __init__) and their test_* methods.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "In pytest, how do you check a value?",
+   "o": [
+    "A plain assert, e.g. assert add(2, 3) == 5",
+    "self.assertEqual, because pytest needs TestCase",
+    "pytest.check(add(2, 3), 5)",
+    "expect(add(2, 3)).to_equal(5)"
+   ],
+   "w": "pytest rewrites assert statements to show the compared values when they fail.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "In unittest, test classes must inherit from which class?",
+   "o": [
+    "unittest.TestCase",
+    "unittest.Test",
+    "object only",
+    "pytest.Test"
+   ],
+   "w": "Methods whose names start with test are run; use self.assertEqual, assertTrue, assertRaises and so on.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "Which unittest method runs before each test method?",
+   "o": [
+    "setUp()",
+    "setUpClass()",
+    "tearDown()",
+    "__init__()"
+   ],
+   "w": "setUpClass runs once per class (a classmethod); tearDown runs after each test.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "How do you test that a function raises ValueError in pytest?",
+   "o": [
+    "with pytest.raises(ValueError): parse_age(\"abc\")",
+    "assert parse_age(\"abc\") == ValueError",
+    "try: parse_age(\"abc\") except: pass",
+    "pytest.expect(ValueError)"
+   ],
+   "w": "The test fails if no exception, or a different one, is raised. match= can check the message.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "What is the unittest equivalent of pytest.raises?",
+   "o": [
+    "self.assertRaises(ValueError), e.g. as a context manager",
+    "self.assertError(ValueError) around the call",
+    "self.expectException(ValueError, func, arg)",
+    "self.assertTrue(raises(ValueError))"
+   ],
+   "w": "with self.assertRaises(ValueError): func(bad_input)",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "What is a pytest fixture?",
+   "o": [
+    "A function marked @pytest.fixture that provides setup to tests by name",
+    "A test that pytest always runs first, before any others",
+    "A settings file that tells pytest where the tests are",
+    "A helper that compares expected and actual values"
+   ],
+   "w": "Tests request fixtures as parameters; code after yield in a fixture runs as teardown.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "A fixture uses yield. What happens to the code after yield?",
+   "o": [
+    "It runs as teardown after the test finishes",
+    "It runs before the test, as part of the setup",
+    "It runs only if the test fails",
+    "It runs once at the end of the whole session"
+   ],
+   "w": "yield fixtures replace setUp/tearDown pairs and run clean-up even if the test fails.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "What does @pytest.mark.parametrize(\"a,b,expected\", [(1, 2, 3), (2, 2, 4)]) do?",
+   "o": [
+    "Runs the test once for each tuple of arguments",
+    "Runs the test twice, in parallel, with the same arguments",
+    "Runs the test only if all the tuples are valid",
+    "Passes all the tuples to the test in a single list"
+   ],
+   "w": "Parametrization makes data-driven tests concise and reports each case separately.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "Which marker skips a test with a reason?",
+   "o": [
+    "@pytest.mark.skip(reason=\"not supported yet\")",
+    "@pytest.mark.xfail",
+    "@pytest.fixture",
+    "@pytest.mark.parametrize"
+   ],
+   "w": "skipif(condition, reason=...) skips conditionally, for example on a platform.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "What does @pytest.mark.xfail mean?",
+   "o": [
+    "The test is expected to fail and is reported as xfail",
+    "The test is skipped and is not run at all",
+    "The test is retried until it passes",
+    "The test runs only on the CI server"
+   ],
+   "w": "Used for known bugs; an unexpected pass is reported as XPASS.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "What is the Arrange-Act-Assert pattern?",
+   "o": [
+    "Set up inputs, call the code, then check the result",
+    "Write the assertion first, then the code that passes it",
+    "Run all tests, fix the failures, then deploy",
+    "Assert the setup is valid, act, then arrange clean-up"
+   ],
+   "w": "Keeping the three steps separate makes tests easy to read.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "Which is a characteristic of a good unit test?",
+   "o": [
+    "Fast, independent of other tests, repeatable and checks one behavior",
+    "Depends on tests that ran before it",
+    "Calls the live production database",
+    "Uses random data without a seed and no fixed expectation"
+   ],
+   "w": "Independent, deterministic tests can run in any order and give the same result every time.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "Why should tests not depend on the order in which they run?",
+   "o": [
+    "Hidden shared state makes tests fail when run alone or in parallel",
+    "pytest always runs tests alphabetically, so order is fixed",
+    "Order-dependent tests are faster because they reuse setup",
+    "Python raises an error if tests depend on each other"
+   ],
+   "w": "Each test should set up what it needs, typically with fixtures.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "Which pytest command shows each test name and stops at the first failure?",
+   "o": [
+    "pytest -v -x",
+    "pytest -q --lf",
+    "pytest --cov",
+    "pytest -k slow"
+   ],
+   "w": "-v verbose, -x exit first; -k selects by name, --lf reruns last failures.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "What does pytest -k \"login and not slow\" do?",
+   "o": [
+    "Runs only tests whose names match the expression",
+    "Runs tests in a random order",
+    "Kills tests that run longer than one second",
+    "Generates a coverage report"
+   ],
+   "w": "-k selects by keyword expression; -m selects by marker.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "How do you run unittest tests from the command line?",
+   "o": [
+    "python -m unittest discover",
+    "python -m pytest.unittest",
+    "unittest run all",
+    "python tests.unittest"
+   ],
+   "w": "pytest can also run unittest-style tests without changes.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "Which unittest assertion checks that two floats are equal to 7 decimal places by default?",
+   "o": [
+    "assertAlmostEqual",
+    "assertEqual",
+    "assertIs",
+    "assertIn"
+   ],
+   "w": "Floating-point math is inexact; in pytest use pytest.approx.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "What does assert 0.1 + 0.2 == pytest.approx(0.3) do?",
+   "o": [
+    "Passes, because approx allows a small tolerance",
+    "Fails, because 0.1 + 0.2 is not exactly 0.3",
+    "Raises a TypeError",
+    "Always passes regardless of the values"
+   ],
+   "w": "pytest.approx compares with relative and absolute tolerances.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "What is the difference between assertIs and assertEqual?",
+   "o": [
+    "assertIs checks identity; assertEqual checks equality (==)",
+    "assertIs checks equality; assertEqual checks identity",
+    "assertIs compares types; assertEqual compares values",
+    "They are identical; assertIs is an older alias"
+   ],
+   "w": "assertIsNone(x) is the idiomatic way to check for None.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "Where should shared fixtures for many test files in a folder go?",
+   "o": [
+    "conftest.py",
+    "__init__.py",
+    "setup.py",
+    "pytest.ini only"
+   ],
+   "w": "pytest loads conftest.py automatically; its fixtures are available to tests in that directory and below.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "What does a fixture's scope=\"module\" mean?",
+   "o": [
+    "Created once per test module and shared by its tests",
+    "Created again before every test in the module",
+    "Usable only by the first test in the module",
+    "Created once per test class in the module"
+   ],
+   "w": "Scopes: function (default), class, module, package, session.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "What is test-driven development (TDD)?",
+   "o": [
+    "Write a failing test, make it pass, then refactor",
+    "Write the code, then write tests that pass against it",
+    "Write tests only for code that has shown bugs",
+    "Write all the tests first, then all the code"
+   ],
+   "w": "Red, green, refactor.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "In TDD, what does the \"red\" step mean?",
+   "o": [
+    "A new test fails because the feature doesn't exist yet",
+    "The new code has a bug that a test has found",
+    "All tests pass and the code is ready to refactor",
+    "The test was written incorrectly and must be fixed"
+   ],
+   "w": "Seeing the test fail first proves the test can detect the missing behavior.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "What is the purpose of the refactor step in TDD?",
+   "o": [
+    "Improve the code's structure while all tests stay green",
+    "Add the next feature before writing its test",
+    "Delete tests that are slow or hard to read",
+    "Change the tests so they match the current output"
+   ],
+   "w": "Tests are the safety net that makes refactoring safe.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "What does the built-in tmp_path fixture provide?",
+   "o": [
+    "A unique temporary directory for the test, as a Path",
+    "The path of the test file that is running",
+    "A temporary database that is reset per test",
+    "The current working directory of the test run"
+   ],
+   "w": "Writing files there keeps tests independent and leaves the real file system alone.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "Which built-in pytest fixture captures what code prints to stdout?",
+   "o": [
+    "capsys",
+    "tmp_path",
+    "monkeypatch",
+    "caplog"
+   ],
+   "w": "capsys.readouterr() returns the captured out and err strings.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "Which built-in pytest fixture lets a test check log records?",
+   "o": [
+    "caplog",
+    "capsys",
+    "recwarn",
+    "tmp_path"
+   ],
+   "w": "caplog.records and caplog.text let you assert that a warning or error was logged.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "What does a doctest do?",
+   "o": [
+    "Runs examples in a docstring and checks their output",
+    "Builds HTML documentation from the test suite",
+    "Checks that every function has a docstring",
+    "Generates tests from type hints in docstrings"
+   ],
+   "w": "python -m doctest module.py, or pytest --doctest-modules.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "What is a regression test?",
+   "o": [
+    "A test that checks a fixed bug stays fixed",
+    "A test of statistical regression",
+    "A test that runs only once",
+    "A test that removes old features"
+   ],
+   "w": "Add a test reproducing each bug before fixing it so it can't silently return.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "Which statement about a test that never fails, no matter what the code does, is true?",
+   "o": [
+    "It provides no value and gives false confidence",
+    "It is the ideal test",
+    "It improves coverage, so it is good",
+    "It is required by pytest"
+   ],
+   "w": "A test is useful only if it would fail when the behavior breaks.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What does an integration test check?",
+   "o": [
+    "That components work together, e.g. with a real database",
+    "That a single function works with mocks for everything",
+    "That the system meets the user's business goals",
+    "That the code follows the team's style guide"
+   ],
+   "w": "Examples: the app with a real test database, or two services over HTTP.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "Which ordering of the testing pyramid, from most to fewest tests, is recommended?",
+   "o": [
+    "Unit, integration, end-to-end",
+    "End-to-end, integration, unit",
+    "Integration, unit, end-to-end",
+    "Manual, end-to-end, unit"
+   ],
+   "w": "Unit tests are cheap and fast; end-to-end tests are slow and brittle, so keep fewer of them.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What is a mock object?",
+   "o": [
+    "A test double that replaces a dependency and records its calls",
+    "A test that runs against a copy of production data",
+    "A copy of the function under test with logging added",
+    "A test that checks only the happy path"
+   ],
+   "w": "unittest.mock.Mock lets you set return values and assert calls, e.g. mock.assert_called_once_with(...).",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What does unittest.mock.patch(\"app.payments.requests.post\") do?",
+   "o": [
+    "Replaces requests.post, as app.payments sees it, for the test",
+    "Replaces requests.post everywhere for the rest of the session",
+    "Replaces app.payments with an empty module for the test",
+    "Sends the real request and records the response for replay"
+   ],
+   "w": "Patch where the name is looked up (the module that uses it), not where it is defined.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "Which is the difference between a stub and a mock?",
+   "o": [
+    "A stub returns canned answers; a mock also verifies calls",
+    "A stub verifies calls; a mock only returns canned answers",
+    "A stub is a real database; a mock is an in-memory one",
+    "They are the same thing under two different names"
+   ],
+   "w": "Fakes (e.g. an in-memory repository) are working lightweight implementations.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "When is mocking a dependency appropriate in a unit test?",
+   "o": [
+    "When the dependency is slow, unreliable or has side effects",
+    "For every function, including pure calculations",
+    "Only for the function under test itself",
+    "Never; mocks make integration tests unnecessary"
+   ],
+   "w": "Over-mocking couples tests to implementation; mock at boundaries.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What does the monkeypatch fixture do in pytest?",
+   "o": [
+    "Temporarily changes attributes or env vars and restores them after",
+    "Permanently patches modules for the whole test session",
+    "Applies type hints to untyped functions during tests",
+    "Skips slow tests by replacing them with mocks"
+   ],
+   "w": "monkeypatch.setenv(\"API_KEY\", \"test\") and monkeypatch.setattr(...) are undone automatically.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "How do you make a mock return a value?",
+   "o": [
+    "mock.return_value = 42",
+    "mock.returns(42)",
+    "mock = 42",
+    "mock.set(42)"
+   ],
+   "w": "side_effect can raise an exception or return different values on each call.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "How can a mock simulate a network timeout?",
+   "o": [
+    "Set mock.side_effect = requests.Timeout",
+    "Set mock.return_value = \"timeout\"",
+    "Delete the mock",
+    "Call time.sleep(60) in the test"
+   ],
+   "w": "side_effect with an exception class or instance makes the mock raise it.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What is Flask's test client used for?",
+   "o": [
+    "Sending requests to the app in tests without a real server",
+    "Load testing the app with thousands of simulated users",
+    "Running the app's development server in debug mode",
+    "Browsing the app's database tables from a test"
+   ],
+   "w": "client = app.test_client(); resp = client.get(\"/login\"); assert resp.status_code == 200",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "Why use a separate test database for integration tests?",
+   "o": [
+    "Tests can create and delete data freely without touching real data",
+    "Production databases are read-only",
+    "Test databases are faster than every other database",
+    "It is required by SQL"
+   ],
+   "w": "Reset it per test (transactions or fixtures) so tests stay independent.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What is end-to-end (E2E) testing?",
+   "o": [
+    "Testing a whole user flow, from UI to database",
+    "Testing one function with its dependencies mocked",
+    "Testing that two modules exchange data correctly",
+    "Reviewing the code line by line before release"
+   ],
+   "w": "Tools such as Selenium or Playwright drive a real browser.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What is the purpose of a smoke test?",
+   "o": [
+    "A quick check that key functions work after a build",
+    "An exhaustive audit of every security control",
+    "A test of every branch in the codebase",
+    "A long-running test of performance under load"
+   ],
+   "w": "If the smoke test fails, deeper testing isn't worth running yet.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What is acceptance testing?",
+   "o": [
+    "Checking the system meets business requirements, often with users",
+    "Unit testing private methods that users never see",
+    "Testing that the code compiles on every platform",
+    "Measuring how much code the tests execute"
+   ],
+   "w": "User acceptance testing (UAT) decides whether the software is ready for release.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What is the difference between functional and non-functional testing?",
+   "o": [
+    "Functional checks what it does; non-functional checks how well",
+    "Functional is manual testing; non-functional is automated",
+    "Functional tests the UI; non-functional tests the database",
+    "Functional is done by users; non-functional by developers"
+   ],
+   "w": "Load testing and penetration testing are non-functional.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What is a flaky test?",
+   "o": [
+    "A test that passes or fails at random with no code change",
+    "A test that always fails until the bug is fixed",
+    "A test that has been marked to be skipped",
+    "A test that contains no assertions at all"
+   ],
+   "w": "Common causes: timing, shared state, network dependency, randomness, test order.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "Why are tests run automatically in continuous integration (CI)?",
+   "o": [
+    "Every change is tested the same way before it is merged",
+    "CI replaces the need for developers to run tests",
+    "CI checks only formatting, so tests must run elsewhere",
+    "CI runs tests only on the day of a release"
+   ],
+   "w": "CI catches regressions early and gives a shared, reproducible result.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What is the difference between verification and validation?",
+   "o": [
+    "Verification: built right? Validation: right product?",
+    "Verification: right product? Validation: built right?",
+    "Verification is done by users; validation by compilers",
+    "They are two words for running the test suite"
+   ],
+   "w": "Verification checks against the specification; validation against the user's real needs.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What is black-box testing?",
+   "o": [
+    "Testing inputs and outputs without looking at the code",
+    "Testing with full access to the source and its branches",
+    "Testing only the database layer of the application",
+    "Testing that is done without any written test cases"
+   ],
+   "w": "White-box testing uses knowledge of the code, such as branches, to design tests.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "Which is an example of white-box testing?",
+   "o": [
+    "Designing tests so every branch of an if/else is executed",
+    "Testing a login form with valid and invalid credentials from the spec",
+    "Asking users to try the app",
+    "Testing response time under load"
+   ],
+   "w": "Branch and path coverage need knowledge of the internal structure.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What does dynamic application security testing (DAST) do?",
+   "o": [
+    "Tests a running app from outside with attack-like requests",
+    "Reads the source code for vulnerabilities without running it",
+    "Checks third-party packages for known vulnerabilities",
+    "Reviews the architecture for missing security controls"
+   ],
+   "w": "OWASP ZAP is a common DAST tool. SAST analyses code statically.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What is a penetration test?",
+   "o": [
+    "An authorized simulated attack to find exploitable weaknesses",
+    "A unit test suite that targets security functions",
+    "An automated scan of the code for hard-coded secrets",
+    "A benchmark of how the system behaves under heavy load"
+   ],
+   "w": "Pen tests need written authorization and a defined scope.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What is fuzz testing?",
+   "o": [
+    "Feeding random or malformed input to find crashes",
+    "Testing every valid input value once",
+    "Reviewing input-handling code by hand",
+    "Running the same input many times to test speed"
+   ],
+   "w": "Property-based tools such as Hypothesis generate inputs automatically for Python.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What does property-based testing with Hypothesis do?",
+   "o": [
+    "Generates many inputs and checks a stated property always holds",
+    "Tests only the attributes (properties) of classes",
+    "Records real user sessions and replays them as tests",
+    "Replaces assertions with automatically generated ones"
+   ],
+   "w": "e.g. @given(st.lists(st.integers())) then assert sorted(sorted(xs)) == sorted(xs).",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What does mock.assert_called_once_with(\"a@b.com\") check?",
+   "o": [
+    "The mock was called exactly once, with that argument",
+    "The mock returned \"a@b.com\"",
+    "The mock was never called",
+    "The mock was called at least once with any argument"
+   ],
+   "w": "Call assertions verify interactions with a dependency.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What is the danger of using autospec=False (the default) with patch?",
+   "o": [
+    "The mock accepts any call, so tests pass for calls that would fail",
+    "The mock rejects every call, so the test always fails",
+    "The real function is still called behind the mock",
+    "The original function is deleted after the test"
+   ],
+   "w": "patch(..., autospec=True) makes the mock match the real signature.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What is a test double?",
+   "o": [
+    "Any stand-in for a dependency: dummy, stub, spy, mock or fake",
+    "Running each test twice to catch flaky behavior",
+    "A duplicate test file kept as a backup",
+    "A second test framework used alongside pytest"
+   ],
+   "w": "The term comes from \"stunt double\".",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "What is equivalence partitioning?",
+   "o": [
+    "Grouping inputs that behave alike and testing one from each group",
+    "Testing every possible input value in the allowed range",
+    "Splitting the test suite into files of equal size",
+    "Testing only the smallest and largest allowed values"
+   ],
+   "w": "For an age field 18-65: one value below, one inside, one above covers three partitions.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "A field accepts 1 to 100. Which set is the classic boundary value test?",
+   "o": [
+    "0, 1, 2, 99, 100, 101",
+    "1, 50, 100",
+    "-1000, 1000",
+    "50 only"
+   ],
+   "w": "Bugs cluster at edges (off-by-one, < vs <=). Test at, just below and just above each boundary.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "What does statement (line) coverage measure?",
+   "o": [
+    "The percentage of code lines executed by the tests",
+    "The percentage of requirements written down",
+    "How many tests pass",
+    "How fast the tests run"
+   ],
+   "w": "It shows untested code but not whether the tests check the results.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "Why is branch coverage stronger than statement coverage?",
+   "o": [
+    "It requires the true and false outcome of each decision",
+    "It also counts comments and blank lines",
+    "It needs fewer tests than statement coverage",
+    "It measures only the code inside loops"
+   ],
+   "w": "An if without an else can have 100% statement coverage while its false path is never run.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "What does 100% code coverage guarantee?",
+   "o": [
+    "Only that the measured code ran, not that it is correct",
+    "That the code has no remaining functional bugs",
+    "That the code has no security vulnerabilities left",
+    "That every requirement has at least one passing test"
+   ],
+   "w": "Tests can run code without asserting anything useful. Coverage finds gaps; it doesn't prove quality.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "Which command produces a coverage report with pytest-cov, including missed line numbers?",
+   "o": [
+    "pytest --cov=myapp --cov-report=term-missing",
+    "pytest --coverage-all",
+    "coverage pytest myapp",
+    "pytest -x myapp"
+   ],
+   "w": "With coverage.py directly: coverage run -m pytest, then coverage report -m.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "A function has if a: ... and if b: ... (independent). How many tests are needed for full branch coverage at minimum?",
+   "o": [
+    "2",
+    "1",
+    "4",
+    "8"
+   ],
+   "w": "Test 1: a and b true; test 2: a and b false covers both outcomes of both decisions. Path coverage would need 4.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "What is path coverage?",
+   "o": [
+    "Testing every possible route through the code's branches",
+    "Testing every file path the program reads or writes",
+    "Testing every URL route in the web application",
+    "Testing at least one line in every function"
+   ],
+   "w": "Paths grow exponentially with decisions, so full path coverage is rarely practical.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "What is a decision table used for in test design?",
+   "o": [
+    "Listing condition combinations and the expected action for each",
+    "Scheduling which test suites run on which days",
+    "Recording each bug with its severity and owner",
+    "Mapping each requirement to the tests that cover it"
+   ],
+   "w": "Useful for business rules such as discounts that depend on several conditions.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "What is state transition testing?",
+   "o": [
+    "Testing how the system moves between states, including invalid moves",
+    "Testing database transactions commit and roll back",
+    "Testing that the UI animates smoothly between pages",
+    "Testing the system in each region where it is deployed"
+   ],
+   "w": "e.g. an account: active -> locked after 3 failures -> unlocked by reset; locked -> login must fail.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "What is a negative test?",
+   "o": [
+    "A test that gives invalid input and checks it is handled correctly",
+    "A test that is expected to fail until the feature ships",
+    "A test that uses only negative numbers as input",
+    "A test that checks a function returns False"
+   ],
+   "w": "Security testing relies heavily on negative cases: bad input, missing auth, wrong roles.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "Which test case is a negative test for a login function?",
+   "o": [
+    "Correct username, wrong password: expect access denied",
+    "Valid username and password: expect the dashboard",
+    "Load the login page and expect HTTP 200",
+    "Log in, then log out, and expect the home page"
+   ],
+   "w": "Also test empty fields, very long input and SQL/XSS payloads.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "What is mutation testing?",
+   "o": [
+    "Small code changes (\"mutants\") that the tests should catch",
+    "Changing the tests until they pass against the code",
+    "Running the tests in a random order each time",
+    "Generating random inputs to find crashes"
+   ],
+   "w": "A surviving mutant shows the tests don't detect that change. mutmut is a Python tool.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "What should a test case document include?",
+   "o": [
+    "Preconditions, steps or input, and the expected result",
+    "The tester's name and the date the test was run",
+    "The actual result and a screenshot of the failure",
+    "The source code of the function being tested"
+   ],
+   "w": "The expected result must be decided before running the test.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "What is the \"test oracle\"?",
+   "o": [
+    "The source of the expected result used to judge a test",
+    "The person who decides which tests run in each release",
+    "The tool that runs the test suite in parallel",
+    "The record of which tests failed in the last run"
+   ],
+   "w": "Specifications, reference implementations or known properties can serve as oracles.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "In requirements traceability, what does a traceability matrix show?",
+   "o": [
+    "Which tests cover which requirements",
+    "Which developers wrote which lines",
+    "Network routes between servers",
+    "The order tests run in"
+   ],
+   "w": "It reveals requirements with no tests and tests with no requirement.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "Which describes exploratory testing?",
+   "o": [
+    "Learning, designing and running tests at the same time",
+    "Running only the automated scripts in the suite",
+    "Testing with no goal and taking no notes",
+    "Following a written script step by step"
+   ],
+   "w": "It complements scripted tests and is good at finding unexpected issues.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "A discount applies when total >= 100. Which bug would boundary testing catch that a test with 150 would not?",
+   "o": [
+    "The code uses > instead of >=",
+    "The discount is 10% instead of 15%",
+    "The code crashes on every input",
+    "The function name is misspelled"
+   ],
+   "w": "Testing exactly 100 exposes the off-by-one comparison.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "What is regression testing?",
+   "o": [
+    "Re-running existing tests to show a change broke nothing",
+    "Writing tests only for the new feature in the change",
+    "Removing tests for features that were deleted",
+    "Testing the performance of the previous release"
+   ],
+   "w": "Automated suites in CI make regression testing cheap.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "What is a good reason to keep tests small and focused on one behavior?",
+   "o": [
+    "When one fails, its name says exactly what broke",
+    "Small tests run in parallel, while large ones cannot",
+    "pytest can only collect tests under 50 lines",
+    "Small tests do not need assertions to be useful"
+   ],
+   "w": "Name tests after behavior, e.g. test_login_rejects_wrong_password.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "Which test levels are usually automated and run on every commit?",
+   "o": [
+    "Unit tests and fast integration tests",
+    "User acceptance tests with customers",
+    "Manual exploratory sessions",
+    "Annual penetration tests"
+   ],
+   "w": "Slow suites run less often, e.g. nightly.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "Why should a bug fix include a new test?",
+   "o": [
+    "The test reproduces the bug, proves the fix, prevents regression",
+    "Every commit must add at least one test to pass CI",
+    "A new test raises the coverage number for the release",
+    "The test documents who fixed the bug and when"
+   ],
+   "w": "Write the failing test first, then fix the code.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "What is the main goal of security test cases for an input field?",
+   "o": [
+    "Confirm malicious and malformed input is rejected or handled safely",
+    "Confirm the field has a label and placeholder text",
+    "Confirm the field accepts the longest valid value",
+    "Confirm only administrators can see the field"
+   ],
+   "w": "Include injection payloads, overlong input, wrong types and encodings.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "A function divide(a, b) should raise ValueError when b is 0. Which test set best covers it?",
+   "o": [
+    "A normal case, a negative divisor, and b = 0 expecting ValueError",
+    "divide(10, 2) and divide(20, 4), both expecting 5",
+    "divide(10, 2) run 100 times to check it is stable",
+    "Only b = 0, since that is the risky case"
+   ],
+   "w": "Cover the normal path, edge cases and the error path.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "What is a \"happy path\" test?",
+   "o": [
+    "A test of normal use with valid input",
+    "A test that is guaranteed to pass",
+    "A test of how errors are handled",
+    "A test written by the customer"
+   ],
+   "w": "Happy paths alone miss most bugs; add edge and error cases.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "Which describes static testing?",
+   "o": [
+    "Examining code or documents without running them",
+    "Running the code with prepared test inputs",
+    "Testing the system under a steady, unchanging load",
+    "Testing on a machine with no network access"
+   ],
+   "w": "Dynamic testing executes the code.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "Why measure coverage at all if it doesn't prove correctness?",
+   "o": [
+    "It shows code no test runs, so you know where tests are missing",
+    "It replaces code review for every line that is covered",
+    "It finds the security flaws in the code that is measured",
+    "It proves each covered line behaves correctly"
+   ],
+   "w": "Use it as a guide; low coverage is a warning, high coverage is not a guarantee.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "In pytest-cov, what does --cov-fail-under=80 do?",
+   "o": [
+    "Fails the run if total coverage is below 80%",
+    "Runs a random 80% of the tests to save time",
+    "Skips coverage for files under 80 lines",
+    "Retries failing tests up to 80 times"
+   ],
+   "w": "A coverage floor in CI stops coverage from silently dropping.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "What is pairwise (all-pairs) testing?",
+   "o": [
+    "Choosing combinations so every pair of values appears at least once",
+    "Two developers writing and reviewing tests together",
+    "Running each test twice to detect flaky tests",
+    "Testing every combination of every parameter"
+   ],
+   "w": "It cuts the number of combinations while still finding most interaction bugs.",
+   "s": "extra"
+  },
+  {
+   "t": "DES",
+   "q": "Which of these is a non-functional requirement that could be tested?",
+   "o": [
+    "Search returns results within 2 seconds for 100 users",
+    "A user can add an item to the shopping cart",
+    "An admin can delete another user's account",
+    "The receipt shows the order total and tax"
+   ],
+   "w": "Performance, security and usability requirements are non-functional.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "What is static analysis?",
+   "o": [
+    "Analysing source code for problems without running it",
+    "Watching the program's variables in a debugger",
+    "Running tests and measuring which lines execute",
+    "Sending attack requests to the running application"
+   ],
+   "w": "Linters, type checkers and SAST tools are static analysis.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "Which tool is designed to find common security issues in Python code?",
+   "o": [
+    "Bandit",
+    "Black",
+    "pytest",
+    "pip"
+   ],
+   "w": "Bandit flags things like eval, pickle, subprocess with shell=True, hard-coded passwords and weak hashes.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "Bandit reports B602 \"subprocess call with shell=True identified\". What is the safest fix?",
+   "o": [
+    "Pass the command as a list and remove shell=True",
+    "Add # nosec to the line to silence the warning",
+    "Wrap the call in try/except to catch failures",
+    "Run the script with administrator rights"
+   ],
+   "w": "Only suppress a finding (# nosec) after confirming it is a false positive, and say why.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "What does Pylint mainly report?",
+   "o": [
+    "Errors, code smells and style issues, with a score",
+    "Test coverage, as a percentage of lines run",
+    "Known vulnerabilities in installed packages",
+    "Running time of each function in the module"
+   ],
+   "w": "Pylint is configurable; flake8 is a lighter alternative combining pyflakes and pycodestyle.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "What does flake8 combine?",
+   "o": [
+    "pyflakes and pycodestyle, plus complexity checks",
+    "pytest and coverage, plus HTML reports",
+    "Bandit and pip-audit, plus secret scanning",
+    "mypy and Black, plus import sorting"
+   ],
+   "w": "Its codes include F (pyflakes), E/W (pycodestyle) and C90 (mccabe complexity).",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "What is PEP 8?",
+   "o": [
+    "Python's style guide for code layout and naming",
+    "Python's guide to secure coding practices",
+    "Python's standard for writing unit tests",
+    "Python's specification for package metadata"
+   ],
+   "w": "Consistent style makes code easier to read and review; tools like Black format automatically.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "What does mypy check?",
+   "o": [
+    "That values match their type hints, without running the code",
+    "That the code follows PEP 8 layout and naming rules",
+    "That installed packages have no known vulnerabilities",
+    "That every function has a test that covers it"
+   ],
+   "w": "Python ignores hints at run time; mypy uses them to find type errors statically.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "What is a false positive in static analysis?",
+   "o": [
+    "A reported issue that is not actually a problem",
+    "A real problem that the tool did not report",
+    "An issue that the tool ranked as low severity",
+    "An issue that was fixed before the scan ran"
+   ],
+   "w": "A false negative is a real problem the tool did not report.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "What is SAST?",
+   "o": [
+    "Static Application Security Testing: scanning source for flaws",
+    "Scanning a running application from the outside",
+    "Checking third-party packages for known CVEs",
+    "Testing an application with a real attacker's tools"
+   ],
+   "w": "SAST finds issues early in development; DAST tests the running app.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "Which tool checks installed Python packages against known vulnerability databases?",
+   "o": [
+    "pip-audit (or Safety)",
+    "Pylint",
+    "Black",
+    "pdb"
+   ],
+   "w": "Software composition analysis complements code scanning.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "How do you start the Python debugger at a specific line (Python 3.7+)?",
+   "o": [
+    "Insert breakpoint() at that line",
+    "Insert debug() at that line",
+    "Add # pdb at the end of the line",
+    "Run python --debug-line"
+   ],
+   "w": "breakpoint() calls pdb.set_trace() by default.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "In pdb, which command executes the current line and stops at the next line in the same function, stepping over calls?",
+   "o": [
+    "n (next)",
+    "s (step)",
+    "c (continue)",
+    "q (quit)"
+   ],
+   "w": "s steps into function calls; c runs to the next breakpoint.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "In pdb, what does the \"s\" command do?",
+   "o": [
+    "Steps into the function called on the current line",
+    "Steps over the current line without entering calls",
+    "Continues running until the next breakpoint",
+    "Shows the source code around the current line"
+   ],
+   "w": "Use n to step over calls instead.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "In pdb, which command prints the current call stack?",
+   "o": [
+    "w (where)",
+    "p",
+    "l",
+    "b"
+   ],
+   "w": "p expr prints a value; l lists source; b sets a breakpoint.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "How can you open the debugger automatically when a pytest test fails?",
+   "o": [
+    "pytest --pdb",
+    "pytest --debug-fail",
+    "pytest -x only",
+    "pytest --trace-off"
+   ],
+   "w": "--pdb drops into pdb at the failure point; --trace stops at the start of each test.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "What is a stack trace (traceback) used for?",
+   "o": [
+    "Showing the calls that led to an exception and where it happened",
+    "Listing every variable's value at the moment of the error",
+    "Measuring how long each function took to run",
+    "Recording every line the program executed"
+   ],
+   "w": "Read it from the bottom: the last line is the exception, the last frame is where it happened.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "What is cyclomatic complexity?",
+   "o": [
+    "A count of independent paths through a function",
+    "The number of modules that import a function",
+    "The number of lines in the longest function",
+    "The depth of nested loops in a module"
+   ],
+   "w": "High complexity means more tests are needed and the code is harder to maintain.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "A linter warns \"unused variable 'result'\". Why might this matter?",
+   "o": [
+    "It can reveal a bug, such as a value computed but never used",
+    "Unused variables make Python raise a NameError",
+    "Unused variables are always a security vulnerability",
+    "Unused variables slow down every call to the function"
+   ],
+   "w": "Linters flag suspicious code, not only style.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "What is \"rubber duck debugging\"?",
+   "o": [
+    "Explaining the code line by line to find the mistake",
+    "Stepping through every line in a graphical debugger",
+    "Removing code until the bug disappears",
+    "Adding print statements after every line"
+   ],
+   "w": "Putting the logic into words often reveals the faulty assumption.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "Which approach best narrows down where a bug was introduced among many commits?",
+   "o": [
+    "git bisect",
+    "git push",
+    "git stash",
+    "git clone"
+   ],
+   "w": "bisect binary-searches history while you mark commits good or bad.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "What is the first step when debugging a reported failure?",
+   "o": [
+    "Reproduce the problem reliably",
+    "Rewrite the module from scratch",
+    "Add try/except around everything",
+    "Deploy to production and watch"
+   ],
+   "w": "Once reproducible, turn it into a failing test, then fix it.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "Why are logging statements often better than print() for diagnosing production issues?",
+   "o": [
+    "They have levels, timestamps and destinations you can tune",
+    "print() output is never captured on a server",
+    "Logging is always faster than print()",
+    "print() exposes passwords, while logging masks them"
+   ],
+   "w": "Configure DEBUG for troubleshooting and WARNING for normal operation.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "Which Bandit finding relates to hashing passwords with hashlib.md5?",
+   "o": [
+    "Use of a weak cryptographic hash",
+    "Hard-coded temporary directory",
+    "Assert used",
+    "Try/except/pass detected"
+   ],
+   "w": "Bandit flags md5 and sha1 for security uses (B303/B324).",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "Bandit flags \"assert_used\" (B101) in application code. Why?",
+   "o": [
+    "Asserts are removed under python -O, so their checks vanish",
+    "Asserts are slow, so they should be avoided in loops",
+    "Asserts print the value being checked to stdout",
+    "Asserts are a syntax error in Python 3.12 and later"
+   ],
+   "w": "Asserts are fine in tests, which is why Bandit is often configured to skip test files.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "What does a type checker catch in: def total(x: int) -> int; total(\"5\")?",
+   "o": [
+    "Passing a str where an int is expected",
+    "A missing return statement in total()",
+    "An SQL injection through the argument",
+    "A loop that never terminates"
+   ],
+   "w": "Static typing catches a class of bugs before the code ever runs.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "Which practice makes static analysis part of every change?",
+   "o": [
+    "Linters and scanners in CI or as pre-commit hooks",
+    "Running the scanners once before each annual audit",
+    "Running the scanners only after a security incident",
+    "Asking each developer to run them when they remember"
+   ],
+   "w": "Automating the checks gives fast feedback and stops issues reaching main.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "Bandit flags \"B105 hardcoded_password_string\" on password = \"Summer2026!\". What is the right fix?",
+   "o": [
+    "Load the password from config or the environment at run time",
+    "Rename the variable so the tool no longer matches it",
+    "Base64-encode the string so it is not readable",
+    "Move the string into a constants file"
+   ],
+   "w": "Renaming only hides it from the tool; the secret is still in the code.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "What does the Python -W error flag do?",
+   "o": [
+    "Turns warnings into exceptions, so tests catch them",
+    "Disables all warnings for the run",
+    "Writes warnings to a separate log file",
+    "Shows only errors and hides warnings"
+   ],
+   "w": "pytest -W error does the same for a test run.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "Which IDE debugging feature pauses only when a condition is true, such as i == 500?",
+   "o": [
+    "A conditional breakpoint",
+    "A watch expression",
+    "Code folding",
+    "Syntax highlighting"
+   ],
+   "w": "Watch expressions show values; conditional breakpoints decide when to stop.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "What does \"code smell\" mean?",
+   "o": [
+    "A sign, like long functions or duplication, of a deeper design problem",
+    "A syntax error that the interpreter reports at import time",
+    "A security vulnerability flagged by a scanner such as Bandit",
+    "A comment that no longer matches the code below it"
+   ],
+   "w": "Smells aren't bugs, but they make bugs more likely and code harder to test.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "A test sends an order through the real Flask route and checks the row it writes to a test SQLite database. What level of test is this?",
+   "o": [
+    "Integration test",
+    "Unit test",
+    "Static analysis",
+    "Acceptance test"
+   ],
+   "w": "It exercises the route, the data layer and a real database together.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "Which pytest fixture pattern gives each integration test a clean database?",
+   "o": [
+    "A function-scoped fixture that sets up, yields, then rolls back",
+    "A session-scoped fixture that loads data once, never resetting",
+    "A global connection opened when the test module is imported",
+    "A fixture that copies the production database for each test"
+   ],
+   "w": "Isolation per test keeps tests independent and order-free.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "Why mock an external payment API in most tests but keep a few contract tests against its sandbox?",
+   "o": [
+    "Mocks keep tests fast and stable; sandbox tests catch real API changes",
+    "Mocks are slower, so the sandbox is used to speed things up",
+    "The sandbox charges real cards, so it proves payments work",
+    "Contract tests replace the need for any unit tests"
+   ],
+   "w": "Mocks can drift from reality; a small number of real-boundary tests keeps them honest.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "A mock was patched at \"requests.get\" but the code under test did \"from requests import get\". What happens?",
+   "o": [
+    "The code still calls the real get, because it holds its own reference",
+    "The mock is used, because patch replaces every reference",
+    "Python raises ImportError when the test runs",
+    "The test is skipped automatically by pytest"
+   ],
+   "w": "Patch the name where it is looked up: \"mymodule.get\".",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What does MagicMock add over Mock?",
+   "o": [
+    "Built-in support for magic methods such as __len__ and __iter__",
+    "Automatic network access for use in integration tests",
+    "Faster execution, because it is implemented in C",
+    "Automatic checks that the mock was never called"
+   ],
+   "w": "Useful when the code under test uses len(), iteration or context-manager protocols on the double.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "Which test checks that an API rejects a request with no auth token?",
+   "o": [
+    "Call the endpoint without the token and assert HTTP 401 or 403",
+    "Call the endpoint with a valid token and assert HTTP 200",
+    "Check that the login page contains a password field",
+    "Mock the auth check so it always returns True"
+   ],
+   "w": "Security tests confirm the protection actually blocks access.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What is a test environment that mirrors production as closely as possible called?",
+   "o": [
+    "Staging",
+    "Sandbox mode of the IDE",
+    "Local development",
+    "The test oracle"
+   ],
+   "w": "Staging catches configuration and integration problems before release.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "A test uses time.sleep(2) to wait for a background job. What is the main problem?",
+   "o": [
+    "It is slow and flaky; poll for the condition or control time instead",
+    "It is fast and reliable, so it is the preferred approach",
+    "sleep() is not allowed inside pytest tests",
+    "It makes the test pass even when the job fails"
+   ],
+   "w": "Fixed sleeps either waste time or are too short on a slow CI machine.",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "What does a \"spy\" test double do?",
+   "o": [
+    "Wraps a real object, passing calls through while recording them",
+    "Returns fixed values without calling anything real",
+    "Replaces the object with a working in-memory version",
+    "Is passed only to fill a parameter and never used"
+   ],
+   "w": "unittest.mock can spy with Mock(wraps=real_object).",
+   "s": "extra"
+  },
+  {
+   "t": "INT",
+   "q": "Which tool would you use to drive a real browser in an end-to-end test of a Python web app?",
+   "o": [
+    "Playwright or Selenium",
+    "Bandit or pip-audit",
+    "coverage.py or pytest-cov",
+    "pdb or breakpoint()"
+   ],
+   "w": "E2E tests click through the real UI.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "What does pytest --lf do?",
+   "o": [
+    "Reruns only the tests that failed last time",
+    "Runs the longest-running tests first",
+    "Lists fixtures without running any tests",
+    "Logs each test result to a file"
+   ],
+   "w": "--ff runs the failures first, then the rest.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "What is the result of a test function that has no assert and raises no exception?",
+   "o": [
+    "It passes",
+    "It fails",
+    "It is skipped",
+    "It is marked xfail"
+   ],
+   "w": "A test with nothing to check passes, which is why tests need meaningful assertions.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "Which unittest decorator skips a test unless a condition holds?",
+   "o": [
+    "@unittest.skipUnless(condition, reason)",
+    "@unittest.expectedFailure",
+    "@unittest.mock.patch",
+    "@unittest.removeHandler"
+   ],
+   "w": "skipIf skips when the condition is true; skipUnless when it is false.",
+   "s": "extra"
+  },
+  {
+   "t": "UNIT",
+   "q": "In pytest, how can a fixture use another fixture?",
+   "o": [
+    "By listing it as a parameter of the fixture function",
+    "By importing it from the other test file",
+    "By calling it like a normal function",
+    "By decorating it with @pytest.mark.usefixtures only"
+   ],
+   "w": "Fixtures compose through dependency injection, e.g. def client(app): ...",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "Why is logging the full request body of a login endpoint a security risk?",
+   "o": [
+    "It writes passwords into the logs",
+    "It slows down every login by several seconds",
+    "It makes the log file invalid JSON",
+    "It disables the session cookie"
+   ],
+   "w": "Mask sensitive fields before logging request data.",
+   "s": "extra"
+  },
+  {
+   "t": "SEC",
+   "q": "A function builds an LDAP or XPath query from user input by concatenation. What class of flaw is this?",
+   "o": [
+    "Injection",
+    "Clickjacking",
+    "Cryptographic failure",
+    "Race condition"
+   ],
+   "w": "Any interpreter fed concatenated input (SQL, shell, LDAP, XPath, templates) is open to injection.",
+   "s": "extra"
+  },
+  {
+   "t": "OWASP",
+   "q": "A template engine renders a string the user supplied as a template, e.g. render_template_string(user_text). What is the risk?",
+   "o": [
+    "Server-side template injection, possibly code execution",
+    "Clickjacking through a hidden template frame",
+    "Cross-site request forgery through the form",
+    "Session fixation when the template is cached"
+   ],
+   "w": "User input must be passed as template data, never as the template itself.",
+   "s": "extra"
+  },
+  {
+   "t": "VAL",
+   "q": "Which approach correctly validates a US ZIP code field?",
+   "o": [
+    "re.fullmatch(r\"\\d{5}(-\\d{4})?\", zip_code)",
+    "re.search(r\"\\d{5}\", zip_code)",
+    "zip_code.isnumeric()",
+    "len(zip_code) == 5"
+   ],
+   "w": "search would accept \"abc12345xyz\"; isnumeric rejects ZIP+4; length alone accepts letters.",
+   "s": "extra"
+  },
+  {
+   "t": "LOG",
+   "q": "Which logging level fits \"disk 85% full, still working\"?",
+   "o": [
+    "WARNING",
+    "DEBUG",
+    "CRITICAL",
+    "INFO"
+   ],
+   "w": "WARNING: something unexpected or a problem soon, but the software still works.",
+   "s": "extra"
+  },
+  {
+   "t": "STAT",
+   "q": "What is the purpose of a .pylintrc or [tool.ruff] section in pyproject.toml?",
+   "o": [
+    "Configuring which rules the linter applies to the project",
+    "Storing the results of the last test run for the project",
+    "Listing the runtime secrets the project needs to start",
+    "Defining the package's database schema and migrations"
+   ],
+   "w": "Shared config keeps every developer and CI on the same rules.",
+   "s": "extra"
+  }
+ ]
+}

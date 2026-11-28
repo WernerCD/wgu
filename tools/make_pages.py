@@ -18,8 +18,8 @@ LOGO = ('<svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4
 THEMEBTN = '''<button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
     </button>'''
-NAV = [("./", "Classes"), ("d386.html", "D386 practice"), ("changes.html", "Changes")]
-FOOT = [("./", "WGU Classes"), ("d386.html", "D386 practice test"), ("changes.html", "Changes")]
+NAV = [("./", "Classes"), ("d386.html", "D386 practice"), ("d385.html", "D385 practice"), ("changes.html", "Changes")]
+FOOT = [("./", "WGU Classes"), ("d386.html", "D386 practice test"), ("d385.html", "D385 practice test"), ("changes.html", "Changes")]
 FONTS = '''<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -34,6 +34,9 @@ PAGES = [
     ("d386.html", "D386 Practice Test &middot; WGU Classes",
      "Timed mock exam and topic drills for WGU D386 Hardware and Operating Systems Essentials.",
      "D386 Practice Test", "Hardware and Operating Systems Essentials", ["test.js"], "d386.html"),
+    ("d385.html", "D385 Practice Test &middot; WGU Classes",
+     "Concept checks and topic drills for WGU D385 Software Security and Testing: secure Python, OWASP, pytest.",
+     "D385 Practice Test", "Software Security and Testing", ["test.js"], "d385.html"),
     ("changes.html", "Changes &middot; WGU Classes", "What's new on the WGU Classes site.",
      "Changes", "What's new on this site", [], "changes.html"),
 ]

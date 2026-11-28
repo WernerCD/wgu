@@ -1,6 +1,8 @@
 /* WGU Classes practice test v1. One engine for every course: the page's #app names its bank (data-bank) and
    storage key (data-key). Bank format (data/<code>.json): exam {items, minutes}, topics {id: name},
    competencies {name: [topic ids]}, blueprint {topic id: count}, questions [{t, q, o: [key, 3 distractors], w}].
+   Optional: exam.label names the timed test (default "Mock exam"; D385 uses "Concept check", as it is assessed by a
+   performance task) and exam.note replaces the "the real exam is ..." line.
    Storage (all under wgu.<key>.*, every access wrapped so the page works with storage blocked):
      missed  {questionIndex: rightStreak}  -- leaves the list after two right answers in a row
      hist    [{d, mode, right, n, mins}]    -- finished tests, newest last, max 30
@@ -17,6 +19,7 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function pct(r, n) { return n ? Math.round(100 * r / n) : 0; }
   function compOf(t) { for (var c in B.competencies) if (B.competencies[c].indexOf(t) >= 0) return c; return ''; }
+  function mockName() { return (B.exam && B.exam.label) || 'Mock exam'; }
   function idsWhere(f) { var out = []; B.questions.forEach(function (q, i) { if (f(q, i)) out.push(i); }); return out; }
 
   // ---- building a test ----
@@ -31,7 +34,7 @@
   }
   function start(mode, arg) {
     var ids, title, minutes = 0;
-    if (mode === 'mock') { ids = blueprintIds(); title = 'Mock exam'; minutes = B.exam.minutes; }
+    if (mode === 'mock') { ids = blueprintIds(); title = mockName(); minutes = B.exam.minutes; }
     else if (mode === 'comp') { ids = shuffle(idsWhere(function (q) { return B.competencies[arg].indexOf(q.t) >= 0; })).slice(0, 25); title = arg; }
     else if (mode === 'topic') { ids = shuffle(idsWhere(function (q) { return q.t === arg; })).slice(0, 20); title = B.topics[arg]; }
     else if (mode === 'missed') { ids = shuffle(Object.keys(get('missed', {})).map(Number).filter(function (i) { return B.questions[i]; })); title = 'Missed questions'; }
@@ -51,10 +54,10 @@
     var last2 = mocks.slice(-2), ready = last2.length === 2 && last2.every(function (h) { return pct(h.right, h.n) >= 80; });
     var comps = Object.keys(B.competencies), topics = Object.keys(B.topics);
     var h = '<div class="stack">' +
-      '<p class="small">' + B.questions.length + ' questions &middot; the real exam is ' + B.exam.items + ' items in ' + B.exam.minutes + ' minutes</p>' +
-      (mocks.length ? '<p>' + (ready ? '<span class="chip g">Ready: 80%+ on your last two mocks</span>' : '<span class="chip w">Goal: 80%+ on two mocks in a row</span>') + '</p>' : '') +
+      '<p class="small">' + B.questions.length + ' questions &middot; ' + (B.exam.note ? esc(B.exam.note) : 'the real exam is ' + B.exam.items + ' items in ' + B.exam.minutes + ' minutes') + '</p>' +
+      (mocks.length ? '<p>' + (ready ? '<span class="chip g">Ready: 80%+ on your last two ' + esc(mockName().toLowerCase()) + 's</span>' : '<span class="chip w">Goal: 80%+ on two ' + esc(mockName().toLowerCase()) + 's in a row</span>') + '</p>' : '') +
       '<div class="modes">' +
-      '<button class="btn mode" data-go="mock"><b>Mock exam</b><span>' + B.exam.items + ' questions in the exam\'s topic mix, ' + B.exam.minutes + '-minute timer, scored at the end</span></button>' +
+      '<button class="btn mode" data-go="mock"><b>' + esc(mockName()) + '</b><span>' + B.exam.items + ' questions ' + (B.exam.label ? 'weighted by competency' : 'in the exam\'s topic mix') + ', ' + B.exam.minutes + '-minute timer, scored at the end</span></button>' +
       '<button class="btn mode" data-go="quick"><b>Quick 20</b><span>20 random questions with instant feedback</span></button>' +
       '<button class="btn mode" data-go="missed"' + (missed ? '' : ' disabled') + '><b>Missed questions (' + missed + ')</b><span>Each leaves the list after two right answers in a row</span></button>' +
       '</div>' +

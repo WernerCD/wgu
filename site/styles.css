@@ -100,7 +100,9 @@ select { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: .9rem; }
 th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
 thead th { font-weight: 600; color: var(--muted); font-size: .8rem; }
-.review { display: grid; gap: 10px; }
+.review { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+/* long code names (logging.handlers.RotatingFileHandler) must wrap on a 375 px phone */
+.qtext, .opt, .why, .review-item { overflow-wrap: anywhere; }
 .review-item { border-bottom: 1px solid var(--line); padding-bottom: 10px; display: grid; gap: 4px; font-size: .9rem; }
 .review-item:last-child { border-bottom: 0; }
 .ans-ok { color: var(--good); } .ans-bad { color: var(--bad); }

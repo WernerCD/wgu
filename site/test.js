@@ -1,4 +1,4 @@
-/* WGU Classes practice test v2. One engine for every course: the page's #app names its bank (data-bank) and
+/* WGU Classes practice test v3. One engine for every course: the page's #app names its bank (data-bank) and
    storage key (data-key). Bank format (data/<code>.json): exam {items, minutes}, topics {id: name},
    competencies {name: [topic ids]}, blueprint {topic id: count}, questions [{t, q, o: [key, 3 distractors], w}].
    Optional: exam.label names the timed test (default "Mock exam"; D385 uses "Concept check", as it is assessed by a
@@ -6,8 +6,11 @@
    Storage (all under wgu.<key>.*, every access wrapped so the page works with storage blocked):
      missed  {questionIndex: rightStreak}  -- leaves the list after two right answers in a row
      hist    [{d, mode, right, n, mins}]    -- finished tests, newest last, max 30
+     misses  {questionIndex: timesMissed}  -- every question ever missed (never shrinks), for the all-time review
      run     the in-progress test, so a reload or a closed tab resumes it
-     instant true = the mock exam shows right/wrong as each question is answered (the home-screen checkbox;
+   Exam-style modes (mock, review = every question ever missed, retry = the misses of the test just finished) share
+   the jump grid, flags and the instant option; only the mock is timed and counts unanswered questions as wrong.
+     instant true = exam-style tests show right/wrong as each question is answered (the home-screen checkbox;
              it can also be switched mid-test). A revealed answer is locked (S.seen), so it can't be changed. */
 (function () {
   var app = document.getElementById('app');
@@ -22,6 +25,14 @@
   function pct(r, n) { return n ? Math.round(100 * r / n) : 0; }
   function compOf(t) { for (var c in B.competencies) if (B.competencies[c].indexOf(t) >= 0) return c; return ''; }
   function mockName() { return (B.exam && B.exam.label) || 'Mock exam'; }
+  function exam(m) { return m === 'mock' || m === 'review' || m === 'retry'; }
+  function everMissed() { // most-missed first, ties in random order
+    var m = get('misses', {}), cur = get('missed', {});
+    Object.keys(cur).forEach(function (k) { if (!m[k]) m[k] = 1; });
+    var ids = shuffle(Object.keys(m).map(Number).filter(function (i) { return B.questions[i]; }));
+    return ids.sort(function (a, b) { return m[b] - m[a]; });
+  }
+  var lastWrong = [];
   function idsWhere(f) { var out = []; B.questions.forEach(function (q, i) { if (f(q, i)) out.push(i); }); return out; }
 
   // ---- building a test ----
@@ -39,11 +50,13 @@
     if (mode === 'mock') { ids = blueprintIds(); title = mockName(); minutes = B.exam.minutes; }
     else if (mode === 'comp') { ids = shuffle(idsWhere(function (q) { return B.competencies[arg].indexOf(q.t) >= 0; })).slice(0, 25); title = arg; }
     else if (mode === 'topic') { ids = shuffle(idsWhere(function (q) { return q.t === arg; })).slice(0, 20); title = B.topics[arg]; }
+    else if (mode === 'review') { ids = everMissed(); title = 'All-time misses'; }
+    else if (mode === 'retry') { ids = shuffle(arg || []); title = 'Retry of your misses'; }
     else if (mode === 'missed') { ids = shuffle(Object.keys(get('missed', {})).map(Number).filter(function (i) { return B.questions[i]; })); title = 'Missed questions'; }
     else { ids = shuffle(B.questions.map(function (q, i) { return i; })).slice(0, 20); title = 'Quick 20'; }
     if (!ids.length) return;
     S = { mode: mode, title: title, ids: ids, order: ids.map(function () { return shuffle([0, 1, 2, 3]); }),
-          ans: ids.map(function () { return null; }), flag: {}, seen: {}, instant: mode === 'mock' && !!get('instant', false), at: 0, began: Date.now(), ends: minutes ? Date.now() + minutes * 60000 : 0 };
+          ans: ids.map(function () { return null; }), flag: {}, seen: {}, instant: exam(mode) && !!get('instant', false), at: 0, began: Date.now(), ends: minutes ? Date.now() + minutes * 60000 : 0 };
     put('run', S);
     question();
   }
@@ -51,7 +64,7 @@
   // ---- home ----
   function home() {
     clearInterval(tick); S = null; put('run', null);
-    var missed = Object.keys(get('missed', {})).length, hist = get('hist', []);
+    var missed = Object.keys(get('missed', {})).length, ever = everMissed().length, hist = get('hist', []);
     var mocks = hist.filter(function (h) { return h.mode === 'mock'; });
     var last2 = mocks.slice(-2), ready = last2.length === 2 && last2.every(function (h) { return pct(h.right, h.n) >= 80; });
     var comps = Object.keys(B.competencies), topics = Object.keys(B.topics);
@@ -62,9 +75,10 @@
       '<button class="btn mode" data-go="mock"><b>' + esc(mockName()) + '</b><span>' + B.exam.items + ' questions ' + (B.exam.label ? 'weighted by competency' : 'in the exam\'s topic mix') + ', ' + B.exam.minutes + '-minute timer, scored at the end</span></button>' +
       '<button class="btn mode" data-go="quick"><b>Quick 20</b><span>20 random questions with instant feedback</span></button>' +
       '<button class="btn mode" data-go="missed"' + (missed ? '' : ' disabled') + '><b>Missed questions (' + missed + ')</b><span>Each leaves the list after two right answers in a row</span></button>' +
+      '<button class="btn mode" data-go="review"' + (ever ? '' : ' disabled') + '><b>All-time misses (' + ever + ')</b><span>Every question you have ever missed, most-missed first, untimed, with the jump grid. Pairs with the show-answers option below</span></button>' +
       '</div>' +
       '<label class="check small"><input type="checkbox" id="instantChk"' + (get('instant', false) ? ' checked' : '') + '> ' +
-      'Show right and wrong as I answer in the ' + esc(mockName().toLowerCase()) + ' (each answer locks once it is shown)</label>' +
+      'Show right and wrong as I answer in the ' + esc(mockName().toLowerCase()) + ' and the all-time misses test (each answer locks once it is shown)</label>' +
       '<div class="pick-row"><label for="compSel" class="small">Competency drill (25)</label><select id="compSel">' +
       comps.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select><button class="btn" data-go="comp">Start</button></div>' +
       '<div class="pick-row"><label for="topSel" class="small">Topic drill (20)</label><select id="topSel">' +
@@ -90,13 +104,13 @@
   }
   function question() {
     clearInterval(tick);
-    var mock = S.mode === 'mock', Q = q(), ord = S.order[S.at], a = S.ans[S.at], shown = a != null && (!mock || S.instant || !!S.seen[S.at]);
+    var mock = exam(S.mode), Q = q(), ord = S.order[S.at], a = S.ans[S.at], shown = a != null && (!mock || S.instant || !!S.seen[S.at]);
     if (mock && shown && !S.seen[S.at]) { S.seen[S.at] = 1; put('run', S); }
     var done = S.ans.filter(function (x) { return x != null; }).length;
     var h = '<div class="stack">' +
       '<div class="qbar"><span>' + esc(S.title) + ' &middot; question ' + (S.at + 1) + ' of ' + S.ids.length + ' &middot; ' + esc(B.topics[Q.t]) + '</span>' +
       (mock ? '<span class="qtools"><button class="btn small-btn" data-go="instant" aria-pressed="' + !!S.instant + '">' +
-        (S.instant ? 'Answers: shown' : 'Answers: at the end') + '</button><span class="timer" id="timer">' + timerText() + '</span></span>' : '') + '</div>' +
+        (S.instant ? 'Answers: shown' : 'Answers: at the end') + '</button>' + (S.ends ? '<span class="timer" id="timer">' + timerText() + '</span>' : '') + '</span>' : '') + '</div>' +
       '<div class="progress" aria-hidden="true"><span style="width:' + pct(done, S.ids.length) + '%"></span></div>' +
       '<p class="qtext">' + esc(Q.q) + '</p><div class="opts">' +
       ord.map(function (o, k) {
@@ -120,8 +134,8 @@
       h += '<div class="qgrid" aria-label="Jump to a question">' + S.ids.map(function (x, i) {
         var st = S.ans[i] == null ? '' : S.seen[i] ? (S.ans[i] === 0 ? ' ok' : ' bad') : ' done';
         return '<button class="btn' + st + (S.flag[i] ? ' flag' : '') + (i === S.at ? ' cur' : '') + '" data-jump="' + i + '" aria-label="Question ' + (i + 1) + (st === ' ok' ? ', right' : st === ' bad' ? ', wrong' : '') + '">' + (i + 1) + '</button>';
-      }).join('') + '</div><button class="btn" data-go="submit">Submit now</button>';
-      tick = setInterval(function () {
+      }).join('') + '</div><button class="btn" data-go="submit">' + (S.ends ? 'Submit now' : 'End and score') + '</button>';
+      if (S.ends) tick = setInterval(function () {
         var t = document.getElementById('timer');
         if (!t) return;
         t.textContent = timerText();
@@ -132,7 +146,7 @@
     app.innerHTML = h + '</div>';
   }
   function choose(o) {
-    if (S.ans[S.at] != null && (S.mode !== 'mock' || S.seen[S.at])) return;
+    if (S.ans[S.at] != null && (!exam(S.mode) || S.seen[S.at])) return;
     S.ans[S.at] = o; put('run', S);
     question();
   }
@@ -140,7 +154,7 @@
   // ---- scoring ----
   function finish() {
     clearInterval(tick);
-    var missed = get('missed', {}), n = 0, right = 0, byT = {}, byC = {}, wrong = [];
+    var missed = get('missed', {}), misses = get('misses', {}), n = 0, right = 0, byT = {}, byC = {}, wrong = [];
     S.ids.forEach(function (id, i) {
       var a = S.ans[i];
       if (S.mode !== 'mock' && a == null) return; // a drill ended early scores only what was answered
@@ -149,9 +163,10 @@
       byT[Q.t] = byT[Q.t] || [0, 0]; byT[Q.t][1]++; if (ok) byT[Q.t][0]++;
       byC[c] = byC[c] || [0, 0]; byC[c][1]++; if (ok) byC[c][0]++;
       if (ok) { if (id in missed) { missed[id]++; if (missed[id] >= 2) delete missed[id]; } }
-      else { missed[id] = 0; wrong.push([id, a]); }
+      else { missed[id] = 0; misses[id] = (misses[id] || 0) + 1; wrong.push([id, a]); }
     });
-    put('missed', missed); put('run', null);
+    put('missed', missed); put('misses', misses); put('run', null);
+    lastWrong = wrong.map(function (w) { return w[0]; });
     var mins = Math.max(1, Math.round((Date.now() - S.began) / 60000));
     if (n) {
       var hist = get('hist', []);
@@ -182,7 +197,8 @@
           '<span class="ans-ok">Answer: ' + esc(Q.o[0]) + '</span>' + (Q.w ? '<span class="small">' + esc(Q.w) + '</span>' : '') + '</div>';
       }).join('') + '</div>';
     }
-    app.innerHTML = h + '<div class="navrow"><button class="btn primary" data-go="home">Back to the test menu</button></div></div>';
+    app.innerHTML = h + '<div class="navrow">' + (wrong.length ? '<button class="btn primary" data-go="retry">Retry the ' + wrong.length + ' you missed</button>' : '') +
+      '<button class="btn' + (wrong.length ? '' : ' primary') + '" data-go="home">Back to the test menu</button></div></div>';
     S = null;
     app.scrollIntoView({ block: 'start' });
   }
@@ -194,7 +210,8 @@
     if (b.hasAttribute('data-opt')) return choose(+b.getAttribute('data-opt'));
     if (b.hasAttribute('data-jump')) { S.at = +b.getAttribute('data-jump'); put('run', S); return question(); }
     var go = b.getAttribute('data-go');
-    if (go === 'mock' || go === 'quick' || go === 'missed') start(go);
+    if (go === 'mock' || go === 'quick' || go === 'missed' || go === 'review') start(go);
+    else if (go === 'retry') start('retry', lastWrong);
     else if (go === 'comp') start('comp', document.getElementById('compSel').value);
     else if (go === 'topic') start('topic', document.getElementById('topSel').value);
     else if (go === 'next') { S.at++; put('run', S); question(); }
@@ -207,7 +224,7 @@
       finish();
     }
     else if (go === 'home') home();
-    else if (go === 'clear') { if (confirm('Clear your results and missed list for this course?')) { put('hist', null); put('missed', null); home(); } }
+    else if (go === 'clear') { if (confirm('Clear your results and missed list for this course?')) { put('hist', null); put('missed', null); put('misses', null); home(); } }
   });
   app.addEventListener('change', function (e) {
     if (e.target.id === 'instantChk') put('instant', e.target.checked);

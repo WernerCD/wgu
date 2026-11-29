@@ -34,7 +34,13 @@
    "term": "Term 3 (Sep 2026 - Feb 2027)",
    "kind": "Performance",
    "date": "2026-09-08 to 2026-12-12",
-   "progress": "Enrolled; performance assessment not submitted yet.",
+   "assessment": "Performance assessment: two tasks (log evaluation; secure coding and secure API)",
+   "progress": "Enrolled; neither task submitted yet.",
+   "competencies": [
+    "Evaluates Application and Network Logs",
+    "Develops Mitigation Solutions",
+    "Configures Security Authentication"
+   ],
    "practice": "d385.html"
   },
   {

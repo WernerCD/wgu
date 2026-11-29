@@ -1,12 +1,12 @@
 {
  "code": "D385",
  "name": "Software Security and Testing",
- "about": "Practice questions written for study from the course competencies and public references (OWASP, Python documentation). None are WGU assessment items; the first option in each list is the key (options are shuffled on screen). D385 is passed with a performance assessment, so the timed test here is a concept check, not a copy of an exam.",
+ "about": "Practice questions written for study from the course competencies and public references (OWASP, Python documentation), grouped under the three D385 competencies. None are WGU assessment items; the first option in each list is the key (options are shuffled on screen). D385 is passed with a performance assessment, so the timed test here is a concept check, not a copy of an exam.",
  "exam": {
   "items": 50,
   "minutes": 60,
   "label": "Concept check",
-  "note": "D385 is a performance assessment, so there is no exam to copy. The concept check draws 50 questions weighted by competency."
+  "note": "D385 is a performance assessment, so there is no exam to copy. The concept check draws 50 questions, about a third from each of the three competencies."
  },
  "topics": {
   "SEC": "Secure Coding in Python",
@@ -16,35 +16,36 @@
   "UNIT": "Unit Testing (pytest, unittest)",
   "INT": "Integration Testing and Test Doubles",
   "DES": "Test Design and Coverage",
-  "STAT": "Static Analysis and Debugging"
+  "STAT": "Static Analysis and Debugging",
+  "API": "API Security and Authentication"
  },
  "competencies": {
-  "Secure Coding": [
-   "SEC",
-   "OWASP",
-   "VAL"
-  ],
-  "Error Handling and Logging": [
-   "LOG"
-  ],
-  "Software Testing": [
-   "UNIT",
-   "INT",
+  "Evaluates Application and Network Logs": [
+   "LOG",
+   "STAT",
    "DES"
   ],
-  "Code Analysis and Debugging": [
-   "STAT"
+  "Develops Mitigation Solutions": [
+   "SEC",
+   "OWASP",
+   "VAL",
+   "UNIT",
+   "INT"
+  ],
+  "Configures Security Authentication": [
+   "API"
   ]
  },
  "blueprint": {
-  "SEC": 7,
-  "OWASP": 8,
-  "VAL": 6,
-  "LOG": 6,
-  "UNIT": 7,
-  "INT": 6,
-  "DES": 5,
-  "STAT": 5
+  "LOG": 7,
+  "STAT": 6,
+  "DES": 4,
+  "SEC": 4,
+  "OWASP": 5,
+  "VAL": 4,
+  "UNIT": 2,
+  "INT": 2,
+  "API": 16
  },
  "questions": [
   {
@@ -3237,6 +3238,378 @@
     "Defining the package's database schema and migrations"
    ],
    "w": "Shared config keeps every developer and CI on the same rules.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "What is the difference between authentication and authorization?",
+   "o": [
+    "Authentication proves who the caller is; authorization decides what they may do",
+    "Authentication decides what the caller may do; authorization proves who they are",
+    "Authentication is for users; authorization is only for servers",
+    "They are two names for checking a password"
+   ],
+   "w": "A valid token (authenticated) still needs a permission check (authorized) for each resource.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "A REST API returns 401 Unauthorized. What does that usually mean?",
+   "o": [
+    "The request has no valid credentials, so the caller is not authenticated",
+    "The caller is authenticated but not allowed to use this resource",
+    "The resource does not exist on the server",
+    "The server is overloaded and refusing requests"
+   ],
+   "w": "403 Forbidden means authenticated but not permitted; 404 means not found; 429 means rate limited.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "Which status code fits a logged-in user calling an admin-only endpoint?",
+   "o": [
+    "403 Forbidden",
+    "401 Unauthorized",
+    "404 Not Found",
+    "500 Internal Server Error"
+   ],
+   "w": "The identity is known but lacks permission. Some APIs return 404 to avoid revealing the endpoint exists.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "Which status code should an API return when a client exceeds its rate limit?",
+   "o": [
+    "429 Too Many Requests",
+    "403 Forbidden",
+    "400 Bad Request",
+    "503 Service Unavailable"
+   ],
+   "w": "429 often comes with a Retry-After header telling the client when to try again.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "Where should a client send an API key?",
+   "o": [
+    "In a request header such as X-API-Key, over HTTPS",
+    "In the URL query string, so it is easy to log and copy",
+    "In the JSON body of every GET request it makes",
+    "In a cookie that client-side JavaScript can read"
+   ],
+   "w": "Query strings end up in server logs, browser history and Referer headers.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "Why is an API key alone a weak way to identify a user?",
+   "o": [
+    "It names the calling app, not a person, and copies work for anyone",
+    "It cannot be sent over HTTPS, so it is always exposed",
+    "It expires after every request, so users must log in often",
+    "It always contains the user's password in encoded form"
+   ],
+   "w": "Keys suit server-to-server calls; user access is better handled with OAuth tokens and scopes.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "How should an API store the API keys it issues to clients?",
+   "o": [
+    "As hashes, like passwords, comparing the hash of the presented key",
+    "In plain text, so they can be emailed back to clients",
+    "Base64-encoded in a public config file",
+    "Inside the API's source code"
+   ],
+   "w": "If the database leaks, hashed keys cannot be used directly.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "What is OAuth 2.0 mainly used for?",
+   "o": [
+    "Delegated access: an app acts for a user without their password",
+    "Encrypting data at rest in the API's database",
+    "Hashing user passwords before they are stored",
+    "Validating the shape of JSON request bodies"
+   ],
+   "w": "The user approves access, and the app receives a scoped access token.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "In OAuth 2.0, what do scopes do?",
+   "o": [
+    "Limit what an access token is allowed to do",
+    "Set how long the user's password is valid",
+    "Encrypt the access token",
+    "Choose which server issues tokens"
+   ],
+   "w": "Requesting only needed scopes (e.g. read:profile) applies least privilege to tokens.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "Which OAuth 2.0 flow suits a server-to-server call with no user involved?",
+   "o": [
+    "Client credentials",
+    "Authorization code with PKCE",
+    "Implicit",
+    "Device authorization"
+   ],
+   "w": "The client authenticates as itself. Authorization code with PKCE is for apps acting for a user.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "What does PKCE add to the OAuth authorization code flow?",
+   "o": [
+    "It stops an intercepted authorization code being redeemed",
+    "It encrypts the user's password while it is in transit",
+    "It removes the need to serve the flow over HTTPS",
+    "It lets access tokens stay valid with no expiry"
+   ],
+   "w": "The client proves it started the flow with a code verifier matching the earlier code challenge.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "What are the three parts of a JSON Web Token (JWT)?",
+   "o": [
+    "Header, payload and signature",
+    "Username, password and salt",
+    "Key, value and checksum",
+    "Request, response and status"
+   ],
+   "w": "They are base64url-encoded and joined with dots.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "Why must a server verify a JWT's signature?",
+   "o": [
+    "Anyone can edit the payload; the signature proves it is untouched",
+    "The signature is the key that decrypts the payload",
+    "The signature holds the user's password for re-checking",
+    "Verifying the signature makes the token smaller to send"
+   ],
+   "w": "The payload is only encoded, not encrypted. Never put secrets in it.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "A JWT library accepts tokens with \"alg\": \"none\". What is the risk?",
+   "o": [
+    "Attackers can forge unsigned tokens the server accepts",
+    "Tokens become too large to fit in a header",
+    "Every token expires the moment it is issued",
+    "The server can no longer decode the payload"
+   ],
+   "w": "Pin the expected algorithm(s) when verifying, e.g. jwt.decode(token, key, algorithms=[\"HS256\"]).",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "Which JWT claim limits how long a token is valid?",
+   "o": [
+    "exp",
+    "sub",
+    "iss",
+    "aud"
+   ],
+   "w": "Short-lived access tokens limit the damage of a stolen token; sub is the subject, iss the issuer, aud the audience.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "What does rate limiting protect an API against?",
+   "o": [
+    "Brute force, scraping and resource exhaustion",
+    "SQL injection through query parameters",
+    "Cross-site scripting in API responses",
+    "Expired or misconfigured TLS certificates"
+   ],
+   "w": "Limit per key, user or IP; Flask-Limiter is a common Flask extension.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "An endpoint GET /api/users/<id> returns any user's record to any logged-in caller. What is missing?",
+   "o": [
+    "An object-level check that the caller may see that record",
+    "Validation that the id in the path is an integer",
+    "A rate limit on calls to the users endpoint",
+    "HTTPS on the endpoint instead of plain HTTP"
+   ],
+   "w": "Broken object level authorization is the top item in the OWASP API Security Top 10.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "An API returns the full user object, including password hash and SSN, and the client hides the extra fields. What is the problem?",
+   "o": [
+    "Excessive data exposure: send only the fields the client needs",
+    "Slow responses: the object should be cached first",
+    "Weak transport: the fields should be encrypted by the client",
+    "Invalid output: JSON cannot carry personal data"
+   ],
+   "w": "Filter responses on the server with an explicit schema; never rely on the client to hide data.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "Which practice applies least privilege to an internal API's service account?",
+   "o": [
+    "Give it only the permissions its endpoints actually need",
+    "Give it admin rights so every call succeeds",
+    "Share one account across all services",
+    "Disable its authentication inside the network"
+   ],
+   "w": "A compromised service then can't do more than its job.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "What protects API traffic from being read or changed in transit?",
+   "o": [
+    "TLS (HTTPS)",
+    "Base64 encoding",
+    "Gzip compression",
+    "A longer API key"
+   ],
+   "w": "TLS encrypts and integrity-protects the connection and authenticates the server with its certificate.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "In TLS, what does the server's certificate prove?",
+   "o": [
+    "The server controls the domain, vouched for by a trusted CA",
+    "The server has been scanned and has no vulnerabilities",
+    "The client is authorized to call this API",
+    "The server encrypts its data at rest"
+   ],
+   "w": "Clients must verify certificates; requests' verify=False turns that check off.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "A developer sets requests.get(url, verify=False) to silence a certificate error. What does this do?",
+   "o": [
+    "It turns off certificate checks, allowing man-in-the-middle attacks",
+    "It speeds up the request and has no security impact",
+    "It encrypts the request a second time for safety",
+    "It quietly downgrades the request to plain HTTP"
+   ],
+   "w": "Fix the certificate or point verify at the right CA bundle instead.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "What is the difference between symmetric and asymmetric encryption?",
+   "o": [
+    "Symmetric uses one shared key; asymmetric uses a key pair",
+    "Symmetric uses a key pair; asymmetric uses one shared key",
+    "Symmetric is for passwords; asymmetric is for files",
+    "They differ only in the length of the key"
+   ],
+   "w": "TLS uses asymmetric crypto to agree on keys, then fast symmetric ciphers such as AES for the data.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "Which Python package provides Fernet for simple authenticated symmetric encryption?",
+   "o": [
+    "cryptography",
+    "hashlib",
+    "secrets",
+    "base64"
+   ],
+   "w": "Fernet uses AES with an HMAC, so tampered ciphertext is rejected.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "How does hashing differ from encryption?",
+   "o": [
+    "Hashing is one-way; encryption is reversible with the key",
+    "Hashing needs a key; encryption works without one",
+    "Hashing is reversible; encryption is one-way",
+    "They are the same operation with different names"
+   ],
+   "w": "Store passwords as slow salted hashes; encrypt data you need to read back.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "Why should an API return the same generic error for \"bad key\" and \"unknown user\"?",
+   "o": [
+    "Detailed errors help attackers find which keys or accounts exist",
+    "Generic errors are faster for the server to generate",
+    "HTTP does not allow custom text in error responses",
+    "Generic errors keep responses below the size limit"
+   ],
+   "w": "Log the detail server-side; return a minimal message to the client.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "What is CORS?",
+   "o": [
+    "A browser rule for which other origins may read an API's responses",
+    "A protocol that encrypts API requests between two servers",
+    "A header that carries the client's API key to the server",
+    "An algorithm that limits how often a client can call"
+   ],
+   "w": "Access-Control-Allow-Origin: * with credentials is a misconfiguration; list trusted origins.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "A Flask route checks the API key with a decorator. Where should the decorator run relative to the route's work?",
+   "o": [
+    "Before the route's logic, rejecting bad requests first",
+    "After the response is built, so the key can be logged",
+    "Only on POST routes, since GET routes are read-only",
+    "Only for requests that come from outside the network"
+   ],
+   "w": "Fail closed: no valid key, no work. Apply it to every protected route.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "Which test best verifies an API authentication fix with pytest?",
+   "o": [
+    "Assert 401 with no key, then 200 with a valid key",
+    "Assert 200 with a valid key, and nothing else",
+    "Assert that the decorator function can be imported",
+    "Assert that the API key variable is not empty"
+   ],
+   "w": "Test both the rejection and the allowed path, so the fix is proven in each direction.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "What is mutual TLS (mTLS)?",
+   "o": [
+    "Both sides present certificates and authenticate each other",
+    "TLS is run twice over the same connection for safety",
+    "TLS uses a shared password in place of certificates",
+    "The API key is encrypted, then sent over plain HTTP"
+   ],
+   "w": "mTLS is common for service-to-service APIs inside an organization.",
+   "s": "extra"
+  },
+  {
+   "t": "API",
+   "q": "What is the purpose of a refresh token in OAuth?",
+   "o": [
+    "Getting a new access token without the user logging in again",
+    "Encrypting the access token before it is stored",
+    "Revoking every token the user holds at once",
+    "Letting the API work without HTTPS"
+   ],
+   "w": "Refresh tokens are long-lived and must be stored securely and revocable.",
    "s": "extra"
   }
  ]

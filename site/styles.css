@@ -93,6 +93,12 @@ select { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(
 .qgrid { display: flex; flex-wrap: wrap; gap: 4px; }
 .qgrid button { width: 34px; height: 30px; padding: 0; font-size: .75rem; text-align: center; min-height: 0; }
 .qgrid button.done { background: var(--chip-info); }
+.qgrid button.ok { background: var(--chip-good); border-color: var(--good); color: var(--good); }
+.qgrid button.bad { background: var(--chip-bad); border-color: var(--bad); color: var(--bad); }
+.check { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.check input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.qtools { display: flex; gap: 10px; align-items: center; }
+.small-btn { min-height: 0; padding: 3px 10px; font-size: .8rem; }
 .qgrid button.flag { outline: 2px solid var(--warn); }
 .qgrid button.cur { border-color: var(--accent); border-width: 2px; }
 .score { font-family: var(--display); font-size: 2.4rem; font-weight: 700; line-height: 1; }
